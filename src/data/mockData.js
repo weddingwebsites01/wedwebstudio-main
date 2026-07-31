@@ -147,8 +147,8 @@ export const PRICING_TIERS = [
     id: 'starter',
     name: 'Starter',
     subtitle: 'Essential single-event digital invitation for quick announcements.',
-    priceINR: '₹2,000',
-    priceUSD: '$25',
+    priceINR: '₹1,500',
+    priceUSD: '$20',
     delivery: '24 Hour Delivery',
     popular: false,
     features: [
