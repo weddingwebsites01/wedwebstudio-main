@@ -16,8 +16,8 @@ export default function Hero() {
           loading="eager"
         />
         {/* Soft subtle overlay focused on left/center text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/80 to-[#FAF8F5]/40 md:to-transparent" />
-        <div className="absolute inset-0 bg-[#FAF8F5]/20 md:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/85 to-[#FAF8F5]/50 md:to-transparent" />
+        <div className="absolute inset-0 bg-[#FAF8F5]/30 md:hidden" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -31,9 +31,9 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Headline */}
-          <h1 className="font-heading text-3.5xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-[#1B1B1B] tracking-tight leading-[1.15] mb-8">
-            India's Most Beautiful Wedding Websites <span className="text-gold-gradient block sm:inline font-normal italic">Starting at ₹1500</span>
+          {/* Prominent Headline with crisp mobile sizing */}
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-[#1B1B1B] tracking-tight leading-[1.18] mb-8">
+            India's Most Beautiful Wedding Websites <span className="text-gold-gradient block mt-2 sm:mt-0 sm:inline font-normal italic">Starting at ₹1500</span>
           </h1>
 
           {/* Clean CTA Buttons */}
@@ -42,7 +42,7 @@ export default function Hero() {
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B] font-semibold text-sm sm:text-base rounded-full shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex items-center justify-center gap-3 group border border-transparent hover:border-[#C8A96A]"
+              className="px-8 py-4 bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B] font-semibold text-base rounded-full shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex items-center justify-center gap-3 group border border-transparent hover:border-[#C8A96A]"
             >
               <Play className="w-4 h-4 fill-current group-hover:scale-110 transition-transform" />
               View Live Demo
@@ -51,7 +51,7 @@ export default function Hero() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B] font-bold text-sm sm:text-base rounded-full border border-transparent shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 group"
+              className="px-8 py-4 bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B] font-bold text-base rounded-full border border-transparent shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               <MessageCircle className="w-5 h-5 text-[#1B1B1B]" />
               Get My Wedding Website
