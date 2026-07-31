@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, ArrowUp, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { MessageCircle, ArrowUp, Volume2, VolumeX } from 'lucide-react';
 
-export default function StickyWidgets({ onOpenInquiry }) {
+export default function StickyWidgets() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [ambientAudio, setAmbientAudio] = useState(false);
+
+  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,7 +35,7 @@ export default function StickyWidgets({ onOpenInquiry }) {
         />
       </div>
 
-      {/* Floating WhatsApp Quick Action Button (Bottom Right) */}
+      {/* Floating Action Buttons (Bottom Right) */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
         {/* Scroll Back To Top Button */}
         {showBackToTop && (
@@ -59,15 +61,15 @@ export default function StickyWidgets({ onOpenInquiry }) {
           {ambientAudio ? <Volume2 className="w-4 h-4 text-[#C8A96A] animate-pulse" /> : <VolumeX className="w-4 h-4" />}
         </button>
 
-        {/* Sticky WhatsApp Chat Button */}
+        {/* Sticky WhatsApp CTA */}
         <a
-          href="https://wa.me/919876543210?text=Hi%20WedWebStudio,%20I'd%20like%20to%20inquire%20about%20a%20luxury%20wedding%20website."
+          href={WHATSAPP_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-3 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold transition-all hover:scale-105 group border border-white/20"
+          className="px-5 py-3.5 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl flex items-center gap-2 text-xs font-bold transition-all hover:scale-105 group border border-white/20"
         >
           <MessageCircle className="w-5 h-5 fill-current" />
-          <span className="hidden sm:inline">WhatsApp Concierge</span>
+          <span className="hidden sm:inline">Book on WhatsApp</span>
         </a>
       </div>
     </>

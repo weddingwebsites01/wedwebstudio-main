@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { PRICING_TIERS } from '../data/mockData';
-import { Check, Sparkles, Clock, ArrowRight } from 'lucide-react';
+import { Check, Clock, ArrowRight, MessageCircle } from 'lucide-react';
 
-export default function Pricing({ onOpenInquiry }) {
+export default function Pricing() {
   const [currency, setCurrency] = useState('INR'); // INR or USD
+
+  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
 
   return (
     <section id="pricing" className="py-20 lg:py-28 bg-[#FAF8F5] relative">
@@ -14,7 +16,7 @@ export default function Pricing({ onOpenInquiry }) {
             TRANSPARENT PRICING
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1B1B1B]">
-            Investment Tiers for Every Celebration
+            Affordable Packages for Every Celebration
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#666666] font-light">
             One-time transparent pricing. Zero hidden fees, zero recurring monthly subscriptions.
@@ -100,18 +102,21 @@ export default function Pricing({ onOpenInquiry }) {
                 </div>
               </div>
 
-              {/* Action Button */}
-              <button
-                onClick={onOpenInquiry}
+              {/* Action Button - Direct WhatsApp Link */}
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`w-full py-4 rounded-full text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 group ${
                   tier.popular
                     ? 'bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B]'
                     : 'bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B]'
                 }`}
               >
+                <MessageCircle className="w-4 h-4" />
                 {tier.ctaText}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
             </div>
           ))}
         </div>

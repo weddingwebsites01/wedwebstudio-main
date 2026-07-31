@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 
-export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
+export default function Navbar({ activePage, setActivePage }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,13 +21,13 @@ export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
 
   const navItems = [
     { label: 'Home', page: 'home' },
-    { label: 'Templates', page: 'templates' },
+    { label: 'Live Demo', page: 'demo' },
     { label: 'Features', page: 'features' },
-    { label: 'Pricing', page: 'pricing' },
     { label: 'Portfolio', page: 'portfolio' },
-    { label: 'Blog', page: 'blog' },
+    { label: 'Pricing', page: 'pricing' },
+    { label: 'Testimonials', page: 'testimonials' },
+    { label: 'FAQ', page: 'faq' },
     { label: 'About', page: 'about' },
-    { label: 'Contact', page: 'contact' },
   ];
 
   const handleNavClick = (page) => {
@@ -45,7 +47,7 @@ export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#FAF8F5]/90 backdrop-blur-md shadow-md py-3 border-b border-[#ECECEC]'
+          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-md py-3 border-b border-[#ECECEC]'
           : 'bg-transparent py-5'
       }`}
     >
@@ -64,13 +66,13 @@ export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
                 WedWeb<span className="text-[#C8A96A] italic font-normal">Studio</span>
               </span>
               <span className="text-[10px] tracking-widest uppercase text-[#666666] font-sans font-medium block">
-                LUXURY DIGITAL INVITATIONS
+                ELEGANT WEDDING WEBSITES
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/70 backdrop-blur-md px-5 py-2 rounded-full border border-[#ECECEC] shadow-sm">
+          <nav className="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur-md px-5 py-2 rounded-full border border-[#ECECEC] shadow-sm">
             {navItems.map((item) => (
               <button
                 key={item.page}
@@ -89,21 +91,23 @@ export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
           {/* CTA Actions */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href="https://wa.me/919876543210?text=Hi%20WedWebStudio,%20I'd%20like%20to%20inquire%20about%20a%20luxury%20wedding%20website."
+              href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full border border-[#ECECEC] bg-white text-[#1B1B1B] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-all shadow-sm"
-              title="Chat with Wedding Designer"
+              className="p-2.5 rounded-full border border-[#ECECEC] bg-white text-[#1B1B1B] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-all shadow-sm flex items-center justify-center"
+              title="Chat on WhatsApp"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
             </a>
-            <button
-              onClick={onOpenInquiry}
-              className="px-6 py-2.5 text-sm font-semibold text-white bg-[#1B1B1B] hover:bg-[#C8A96A] hover:text-[#1B1B1B] rounded-full transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 group border border-transparent hover:border-[#C8A96A]/50"
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-2.5 text-sm font-semibold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-full transition-all duration-300 shadow-md flex items-center gap-2 group"
             >
-              Get Started
+              Get My Wedding Website
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -136,23 +140,14 @@ export default function Navbar({ onOpenInquiry, activePage, setActivePage }) {
             ))}
 
             <div className="pt-4 border-t border-[#ECECEC] flex flex-col gap-3">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenInquiry();
-                }}
-                className="w-full py-3.5 text-center text-sm font-bold text-white bg-[#1B1B1B] hover:bg-[#C8A96A] hover:text-[#1B1B1B] rounded-xl transition-all shadow-md"
-              >
-                Get Started Now
-              </button>
               <a
-                href="https://wa.me/919876543210?text=Hi%20WedWebStudio,%20I'd%20like%20to%20inquire%20about%20a%20luxury%20wedding%20website."
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 text-center text-sm font-semibold text-[#1B1B1B] bg-white border border-[#ECECEC] rounded-xl flex items-center justify-center gap-2"
+                className="w-full py-3.5 text-center text-sm font-bold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                WhatsApp Wedding Concierge
+                <MessageCircle className="w-4 h-4" />
+                Get My Wedding Website
               </a>
             </div>
           </div>

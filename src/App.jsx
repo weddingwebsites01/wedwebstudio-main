@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TrustedStats from './components/TrustedStats';
-import WhyChooseUs from './components/WhyChooseUs';
-import BeforeAfterSlider from './components/BeforeAfterSlider';
-import InteractiveCustomizer from './components/InteractiveCustomizer';
-import Features from './components/Features';
 import LiveDemoShowcase from './components/LiveDemoShowcase';
-import TemplateCollection from './components/TemplateCollection';
-import HowItWorks from './components/HowItWorks';
-import Pricing from './components/Pricing';
-import ComparisonTable from './components/ComparisonTable';
+import TrustedStats from './components/TrustedStats';
+import Features from './components/Features';
 import Portfolio from './components/Portfolio';
+import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
-import BlogPreview from './components/BlogPreview';
+import AboutSection from './components/AboutSection';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import LiveDemoModal from './components/LiveDemoModal';
@@ -26,13 +20,11 @@ export default function App() {
   const [activePage, setActivePage] = useState('home');
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
-  const [selectedBlogPost, setSelectedBlogPost] = useState(null);
 
-  // Hash route listener for deep links
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['home', 'templates', 'features', 'pricing', 'portfolio', 'blog', 'about', 'contact', 'faq', 'privacy', 'terms', 'refund'].includes(hash)) {
+      if (hash && ['home', 'demo', 'features', 'portfolio', 'pricing', 'testimonials', 'faq', 'about', 'contact', 'privacy', 'terms', 'refund'].includes(hash)) {
         setActivePage(hash);
       }
     };
@@ -53,88 +45,87 @@ export default function App() {
       <Navbar
         activePage={activePage}
         setActivePage={handlePageChange}
-        onOpenInquiry={() => setIsInquiryModalOpen(true)}
       />
 
-      {/* Main View Router */}
+      {/* Main Streamlined Homepage & Router */}
       <main>
         {activePage === 'home' && (
           <>
-            <Hero
-              onOpenDemo={() => setIsDemoModalOpen(true)}
-              onOpenInquiry={() => setIsInquiryModalOpen(true)}
-            />
+            {/* 1. Hero Section */}
+            <Hero />
+
+            {/* 2. Live Demo Section */}
+            <LiveDemoShowcase />
+
+            {/* 3. Compact Trust Section */}
             <TrustedStats />
-            <WhyChooseUs onOpenInquiry={() => setIsInquiryModalOpen(true)} />
-            <BeforeAfterSlider />
-            <InteractiveCustomizer onOpenInquiry={() => setIsInquiryModalOpen(true)} />
+
+            {/* 4. Features Section */}
             <Features />
-            <LiveDemoShowcase onOpenDemo={() => setIsDemoModalOpen(true)} />
-            <TemplateCollection
-              onOpenDemo={() => setIsDemoModalOpen(true)}
-              onOpenInquiry={() => setIsInquiryModalOpen(true)}
-            />
-            <HowItWorks onOpenInquiry={() => setIsInquiryModalOpen(true)} />
-            <Pricing onOpenInquiry={() => setIsInquiryModalOpen(true)} />
-            <ComparisonTable />
-            <Portfolio onOpenDemo={() => setIsDemoModalOpen(true)} />
+
+            {/* 5. Portfolio Section */}
+            <Portfolio />
+
+            {/* 6. Pricing Section */}
+            <Pricing />
+
+            {/* 7. Testimonials Section */}
             <Testimonials />
+
+            {/* 8. FAQ Section */}
             <FAQ />
-            <BlogPreview onSelectPost={(post) => setSelectedBlogPost(post)} />
-            <FinalCTA onOpenInquiry={() => setIsInquiryModalOpen(true)} />
+
+            {/* 9. About WedWebStudio Section */}
+            <AboutSection />
+
+            {/* Final CTA Banner */}
+            <FinalCTA />
           </>
         )}
 
-        {activePage === 'templates' && (
+        {activePage === 'demo' && (
           <div className="pt-16">
-            <TemplateCollection
-              onOpenDemo={() => setIsDemoModalOpen(true)}
-              onOpenInquiry={() => setIsInquiryModalOpen(true)}
-            />
-            <LiveDemoShowcase onOpenDemo={() => setIsDemoModalOpen(true)} />
+            <LiveDemoShowcase />
           </div>
         )}
 
         {activePage === 'features' && (
           <div className="pt-16">
             <Features />
-            <ComparisonTable />
-          </div>
-        )}
-
-        {activePage === 'pricing' && (
-          <div className="pt-16">
-            <Pricing onOpenInquiry={() => setIsInquiryModalOpen(true)} />
-            <ComparisonTable />
-            <FAQ />
           </div>
         )}
 
         {activePage === 'portfolio' && (
           <div className="pt-16">
-            <Portfolio onOpenDemo={() => setIsDemoModalOpen(true)} />
+            <Portfolio />
+          </div>
+        )}
+
+        {activePage === 'pricing' && (
+          <div className="pt-16">
+            <Pricing />
+            <FAQ />
+          </div>
+        )}
+
+        {activePage === 'testimonials' && (
+          <div className="pt-16">
             <Testimonials />
           </div>
-        )}
-
-        {activePage === 'blog' && (
-          <div className="pt-16">
-            <BlogPreview onSelectPost={(post) => setSelectedBlogPost(post)} />
-          </div>
-        )}
-
-        {activePage === 'about' && (
-          <AboutPage onOpenInquiry={() => setIsInquiryModalOpen(true)} />
-        )}
-
-        {activePage === 'contact' && (
-          <ContactPage onOpenInquiry={() => setIsInquiryModalOpen(true)} />
         )}
 
         {activePage === 'faq' && (
           <div className="pt-16">
             <FAQ />
           </div>
+        )}
+
+        {activePage === 'about' && (
+          <AboutPage />
+        )}
+
+        {activePage === 'contact' && (
+          <ContactPage />
         )}
 
         {activePage === 'privacy' && (
@@ -159,9 +150,9 @@ export default function App() {
             lastUpdated="July 2026"
             content={
               <>
-                <p>By placing an order with WedWebStudio, you agree to our terms of service. All wedding websites remain active for 1 full year from delivery date (or lifetime for Bespoke packages).</p>
+                <p>By placing an order with WedWebStudio, you agree to our terms of service. All wedding websites remain active for 1 full year from delivery date (or lifetime for Royal packages).</p>
                 <h3 className="font-heading text-xl font-bold text-[#1B1B1B]">1. Turnaround Time & Revisions</h3>
-                <p>Save-the-Date orders are delivered within 24 hours. Full Wedding Website Suites are delivered within 48 hours. Unlimited text and date revisions are included prior to your wedding day.</p>
+                <p>Starter and Premium website packages are delivered within 24 hours. Unlimited text and date revisions are included prior to your wedding day.</p>
               </>
             }
           />
@@ -173,49 +164,15 @@ export default function App() {
             lastUpdated="July 2026"
             content={
               <>
-                <p>WedWebStudio offers a 100% Satisfaction Guarantee. If you are not satisfied with your website design draft within 48 hours of initial delivery, we offer a full refund minus domain registration fee.</p>
+                <p>WedWebStudio offers a 100% Satisfaction Guarantee. If you are not satisfied with your website draft within 48 hours of initial delivery, we offer a full refund minus domain registration fee.</p>
               </>
             }
           />
         )}
       </main>
 
-      {/* Blog Article Reader Modal */}
-      {selectedBlogPost && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-up">
-          <div className="bg-white max-w-2xl w-full p-8 rounded-3xl max-h-[85vh] overflow-y-auto border border-[#ECECEC] relative">
-            <button
-              onClick={() => setSelectedBlogPost(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-gray-100 hover:bg-red-500 hover:text-white transition-colors text-xs font-bold"
-            >
-              ✕
-            </button>
-            <span className="px-3 py-1 bg-[#C8A96A] text-[#1B1B1B] text-[10px] font-bold uppercase rounded-full">
-              {selectedBlogPost.tag}
-            </span>
-            <h2 className="font-heading text-3xl font-bold text-[#1B1B1B] mt-4 mb-2">
-              {selectedBlogPost.title}
-            </h2>
-            <p className="text-xs text-gray-500 mb-6">{selectedBlogPost.date} • {selectedBlogPost.readTime}</p>
-            <img
-              src={selectedBlogPost.image}
-              alt={selectedBlogPost.title}
-              className="w-full aspect-[16/9] object-cover rounded-2xl mb-6"
-            />
-            <div className="text-sm text-[#666666] font-light leading-relaxed space-y-4">
-              <p>{selectedBlogPost.excerpt}</p>
-              <p>Planning a wedding in 2026 requires balancing rich traditional Indian warmth with modern digital convenience. When sending digital save-the-dates, ensure your venue GPS links are verified and multi-event dress code recommendations are clearly highlighted for outstation relatives.</p>
-              <p>For more personalized advice, reach out to our WedWebStudio wedding design team directly on WhatsApp.</p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Footer */}
-      <Footer
-        setActivePage={handlePageChange}
-        onOpenInquiry={() => setIsInquiryModalOpen(true)}
-      />
+      <Footer setActivePage={handlePageChange} />
 
       {/* Interactive Modals & Widgets */}
       <LiveDemoModal
@@ -232,7 +189,7 @@ export default function App() {
         onClose={() => setIsInquiryModalOpen(false)}
       />
 
-      <StickyWidgets onOpenInquiry={() => setIsInquiryModalOpen(true)} />
+      <StickyWidgets />
     </div>
   );
 }
