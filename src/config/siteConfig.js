@@ -200,9 +200,9 @@ export const PORTFOLIO_ITEMS = [
     venue: 'Taj Lake Palace, Udaipur',
     guests: '300 Guests',
     theme: 'Floral Romance',
-    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+    image: '/images/event_decor.jpg',
     testimonial: 'Delivered in 24 hours. Every guest complimented the background music and RSVP form.',
-    demoUrl: 'https://demo.wedwebstudio.in/'
+    demoUrl: 'https://storybook.wedwebstudio.in/'
   },
   {
     id: 'portfolio-3',
