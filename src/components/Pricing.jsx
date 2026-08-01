@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { PRICING_TIERS } from '../data/mockData';
+import { PRICING_TIERS, getWhatsAppLink } from '../data/mockData';
 import { Check, Clock, ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function Pricing() {
   const [currency, setCurrency] = useState('INR'); // INR or USD
-
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
 
   return (
     <section id="pricing" className="py-20 lg:py-28 bg-[#FAF8F5] relative">
@@ -49,76 +47,80 @@ export default function Pricing() {
 
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto">
-          {PRICING_TIERS.map((tier) => (
-            <div
-              key={tier.id}
-              className={`rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 relative ${
-                tier.popular
-                  ? 'bg-[#1B1B1B] text-white border-2 border-[#C8A96A] shadow-luxury-hover lg:-translate-y-3 z-10'
-                  : 'bg-white text-[#1B1B1B] border border-[#ECECEC] shadow-luxury hover:-translate-y-1'
-              }`}
-            >
-              {/* Popular Badge */}
-              {tier.badge && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#C8A96A] text-[#1B1B1B] font-bold text-[10px] uppercase tracking-widest rounded-full shadow-md">
-                  {tier.badge}
-                </div>
-              )}
+          {PRICING_TIERS.map((tier) => {
+            const whatsappLink = getWhatsAppLink(`Hi, I'm interested in the ${tier.name} package (${tier.priceINR}). Please share details.`);
 
-              <div>
-                {/* Tier Name */}
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className={`font-heading text-2xl font-bold ${tier.popular ? 'text-white' : 'text-[#1B1B1B]'}`}>
-                    {tier.name}
-                  </h3>
-                  <div className="flex items-center gap-1 text-[11px] font-medium text-[#C8A96A]">
-                    <Clock className="w-3.5 h-3.5" />
-                    {tier.delivery}
+            return (
+              <div
+                key={tier.id}
+                className={`rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 relative ${
+                  tier.popular
+                    ? 'bg-[#1B1B1B] text-white border-2 border-[#C8A96A] shadow-luxury-hover lg:-translate-y-3 z-10'
+                    : 'bg-white text-[#1B1B1B] border border-[#ECECEC] shadow-luxury hover:-translate-y-1'
+                }`}
+              >
+                {/* Popular Badge */}
+                {tier.badge && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#C8A96A] text-[#1B1B1B] font-bold text-[10px] uppercase tracking-widest rounded-full shadow-md">
+                    {tier.badge}
+                  </div>
+                )}
+
+                <div>
+                  {/* Tier Name */}
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className={`font-heading text-2xl font-bold ${tier.popular ? 'text-white' : 'text-[#1B1B1B]'}`}>
+                      {tier.name}
+                    </h3>
+                    <div className="flex items-center gap-1 text-[11px] font-medium text-[#C8A96A]">
+                      <Clock className="w-3.5 h-3.5" />
+                      {tier.delivery}
+                    </div>
+                  </div>
+
+                  <p className={`text-xs sm:text-sm font-light mb-6 ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
+                    {tier.subtitle}
+                  </p>
+
+                  {/* Price Display */}
+                  <div className="mb-8 pb-6 border-b border-gray-200/20">
+                    <span className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
+                      {currency === 'INR' ? tier.priceINR : tier.priceUSD}
+                    </span>
+                    <span className={`text-xs font-medium ml-2 ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
+                      / one-time payment
+                    </span>
+                  </div>
+
+                  {/* Feature Bullet List */}
+                  <div className="space-y-3.5 mb-8">
+                    {tier.features.map((feat, idx) => (
+                      <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-light">
+                        <Check className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? 'text-[#C8A96A]' : 'text-[#1B1B1B]'}`} />
+                        <span className={tier.popular ? 'text-gray-200' : 'text-[#1B1B1B]'}>{feat}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <p className={`text-xs sm:text-sm font-light mb-6 ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
-                  {tier.subtitle}
-                </p>
-
-                {/* Price Display */}
-                <div className="mb-8 pb-6 border-b border-gray-200/20">
-                  <span className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
-                    {currency === 'INR' ? tier.priceINR : tier.priceUSD}
-                  </span>
-                  <span className={`text-xs font-medium ml-2 ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
-                    / one-time payment
-                  </span>
-                </div>
-
-                {/* Feature Bullet List */}
-                <div className="space-y-3.5 mb-8">
-                  {tier.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-light">
-                      <Check className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? 'text-[#C8A96A]' : 'text-[#1B1B1B]'}`} />
-                      <span className={tier.popular ? 'text-gray-200' : 'text-[#1B1B1B]'}>{feat}</span>
-                    </div>
-                  ))}
-                </div>
+                {/* Action Button - Direct WhatsApp Link */}
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-4 rounded-full text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 group ${
+                    tier.popular
+                      ? 'bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B]'
+                      : 'bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B]'
+                  }`}
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  {tier.ctaText}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
               </div>
-
-              {/* Action Button - Direct WhatsApp Link */}
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-full py-4 rounded-full text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 group ${
-                  tier.popular
-                    ? 'bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B]'
-                    : 'bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B]'
-                }`}
-              >
-                <MessageCircle className="w-4 h-4" />
-                {tier.ctaText}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

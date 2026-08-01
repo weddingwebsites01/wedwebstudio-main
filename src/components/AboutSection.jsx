@@ -1,8 +1,9 @@
 import React from 'react';
-import { Sparkles, Heart, CheckCircle2, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
+import { Sparkles, CheckCircle2, MessageCircle } from 'lucide-react';
 
 export default function AboutSection() {
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
+  const WHATSAPP_LINK = getWhatsAppLink();
 
   return (
     <section id="about" className="py-20 bg-[#FAF8F5] border-t border-[#ECECEC]">
@@ -12,7 +13,7 @@ export default function AboutSection() {
           <div className="max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#C8A96A]/40 rounded-full text-xs font-semibold text-[#1B1B1B]">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
-              ABOUT WEDWEBSTUDIO
+              ABOUT {SITE_CONFIG.brandName.toUpperCase()}
             </div>
 
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#1B1B1B]">
@@ -20,7 +21,7 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">
-              At <strong className="text-[#1B1B1B]">WedWebStudio</strong>, we create elegant, modern, and personalized wedding websites that help couples share their special day beautifully with guests worldwide. From RSVP management to event timelines and Google Maps directions, we make wedding invitations interactive, memorable, and stress-free.
+              At <strong className="text-[#1B1B1B]">{SITE_CONFIG.brandName}</strong>, we create elegant, modern, and personalized wedding websites that help couples share their special day beautifully with guests worldwide. From RSVP management to event timelines and Google Maps directions, we make wedding invitations interactive, memorable, and stress-free.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold text-[#1B1B1B]">

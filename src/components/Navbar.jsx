@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
 import { Sparkles, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function Navbar({ activePage, setActivePage }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
+  const WHATSAPP_LINK = getWhatsAppLink();
 
   useEffect(() => {
     const handleScroll = () => {

@@ -1,8 +1,10 @@
 import React from 'react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
 import { Sparkles, ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function FinalCTA() {
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
+  const WHATSAPP_LINK = getWhatsAppLink();
+  const DEMO_URL = SITE_CONFIG.defaultDemoUrl;
 
   return (
     <section className="relative py-24 lg:py-32 bg-[#1B1B1B] text-white overflow-hidden">
@@ -42,7 +44,7 @@ export default function FinalCTA() {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
           <a
-            href="https://demo.wedwebstudio.in"
+            href={DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-full border border-white/20 backdrop-blur-md transition-all flex items-center justify-center gap-2"

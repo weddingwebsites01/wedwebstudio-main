@@ -1,73 +1,20 @@
-export const TEMPLATES_DATA = [
-  {
-    id: 'royal-palace',
-    name: 'Royal Palace Jaipur',
-    category: 'Royal',
-    tagline: 'Regal grandeur with intricate gold foil aesthetics & palace motifs.',
-    heroImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#C8A96A', '#1B1B1B', '#FAF8F5'],
-    popular: true,
-    features: ['Royal Mandap Design', 'Multi-day Event Timeline', 'Palace Map Navigation', 'Guest Blessing Wall']
-  },
-  {
-    id: 'minimal-romance',
-    name: 'Minimalist Ivory',
-    category: 'Minimal',
-    tagline: 'Modern high-fashion editorial feel with clean typography & subtle motion.',
-    heroImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#1B1B1B', '#666666', '#FAF8F5'],
-    popular: false,
-    features: ['Editorial Layout', 'Instant WhatsApp RSVP', 'Minimal Photo Gallery', 'Background Audio Player']
-  },
-  {
-    id: 'floral-romance',
-    name: 'Udaipur Garden Bloom',
-    category: 'Floral',
-    tagline: 'Soft pastel watercolours, delicate botanicals & floating petals.',
-    heroImage: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#D9A5A5', '#FAF8F5', '#886262'],
-    popular: true,
-    features: ['Floral Motion', 'Love Story Timeline', 'Accommodation Details', 'Dress Code Guide']
-  },
-  {
-    id: 'traditional-heritage',
-    name: 'Heritage Marigold',
-    category: 'Traditional',
-    tagline: 'Vibrant celebratory warmth with royal vermillion & brass accents.',
-    heroImage: 'https://images.unsplash.com/photo-1545232979-fbf34fc30907?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#B85042', '#E7E8D1', '#A77044'],
-    popular: false,
-    features: ['Traditional Music', 'Custom QR Code', 'RSVP Dietary Filter', 'Gift Registry Link']
-  },
-  {
-    id: 'luxury-velvet',
-    name: 'Midnight Gold',
-    category: 'Luxury',
-    tagline: 'Sleek dark-mode elegance for evening galas & cocktail receptions.',
-    heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#141414', '#C8A96A', '#333333'],
-    popular: true,
-    features: ['Glow Accents', 'Live Stream Link', 'VIP RSVP Passcode', 'Interactive Venue Map']
-  },
-  {
-    id: 'modern-riviera',
-    name: 'Goa Coastal Sun',
-    category: 'Modern',
-    tagline: 'Effortless destination vibe with warm sunlight & ocean hues.',
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80',
-    colorScheme: ['#3A6073', '#F2ECE4', '#C8A96A'],
-    popular: false,
-    features: ['Flight & Hotel Info', 'Schedule Reminder', 'Live Weather Forecast', 'Guest Photo Pool']
-  }
-];
+import {
+  SITE_CONFIG,
+  DEMO_TEMPLATES,
+  PRICING_TIERS,
+  PORTFOLIO_ITEMS,
+  getWhatsAppLink
+} from '../config/siteConfig';
 
-export const FEATURES_LIST = [
+export {
+  SITE_CONFIG,
+  DEMO_TEMPLATES as TEMPLATES_DATA,
+  PRICING_TIERS,
+  PORTFOLIO_ITEMS,
+  getWhatsAppLink
+};
+
+export const FEATURES_LIST = SITE_CONFIG.trustCards ? [
   {
     id: 'rsvp',
     icon: 'CheckCircle2',
@@ -140,71 +87,7 @@ export const FEATURES_LIST = [
     title: 'Digital Blessing Wall',
     desc: 'Collect heartfelt messages, audio wishes, and blessings from family and friends worldwide.'
   }
-];
-
-export const PRICING_TIERS = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    subtitle: 'Essential single-event digital invitation for quick announcements.',
-    priceINR: '₹1,500',
-    priceUSD: '$20',
-    delivery: '24 Hour Delivery',
-    popular: false,
-    features: [
-      'Single Page Wedding Website',
-      'Live Event Countdown Timer',
-      'Google Maps Venue Navigation',
-      'WhatsApp One-Click Sharing',
-      '100% Mobile Friendly View',
-      '24 Hour Express Delivery',
-      'Active for 6 Months'
-    ],
-    ctaText: 'Book on WhatsApp'
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    subtitle: 'Our most popular multi-event digital wedding website suite.',
-    priceINR: '₹4,000',
-    priceUSD: '$50',
-    delivery: '24 Hour Delivery',
-    popular: true,
-    badge: 'MOST POPULAR',
-    features: [
-      'Everything in Starter +',
-      'Multi-Day Event Timeline & Dress Codes',
-      'Interactive RSVP with Google Sheet Sync',
-      'High-Res Photo & Video Gallery',
-      'Interactive Love Story Timeline',
-      'Hotel & Accommodation Details',
-      'Background Music Player',
-      'Custom Printable QR Code',
-      'Unlimited Edits & 1 Year Active Hosting'
-    ],
-    ctaText: 'Get My Wedding Website'
-  },
-  {
-    id: 'royal',
-    name: 'Royal',
-    subtitle: 'Bespoke custom design with custom domain & concierge support.',
-    priceINR: '₹8,000',
-    priceUSD: '$99',
-    delivery: '24-48 Hour Delivery',
-    popular: false,
-    features: [
-      'Everything in Premium +',
-      '100% Custom Bespoke Design',
-      'Custom Domain Setup (.com / .in)',
-      'VIP Passcode Protection for Guests',
-      'Live Stream YouTube / Zoom Integration',
-      'Guest Photo Upload Pool & Blessing Wall',
-      'Dedicated WhatsApp Concierge Support',
-      'Lifetime Archival Hosting'
-    ],
-    ctaText: 'Book on WhatsApp'
-  }
-];
+] : [];
 
 export const COMPARISON_TABLE = [
   { feature: 'Multi-Day Event Timeline (Haldi, Sangeet, Wedding)', paper: '❌ Cluttered Text', pdf: '⚠️ Basic Static Text', web: '✅ Interactive Tabs & Dress Codes' },
@@ -216,49 +99,6 @@ export const COMPARISON_TABLE = [
   { feature: 'Real-time Updates & Time Changes', paper: '❌ Re-printing Required', pdf: '❌ Re-sending File Required', web: '✅ Live Instant Update Anytime' },
   { feature: 'Digital Blessing Wall & Guestbook', paper: '❌ Physical Book Only', pdf: '❌ Not Supported', web: '✅ Global Wishes & Audio Notes' },
   { feature: 'Environmental Impact', paper: '❌ Paper Waste', pdf: '✅ Eco-Friendly', web: '✅ 100% Eco-Friendly' }
-];
-
-export const PORTFOLIO_ITEMS = [
-  {
-    id: 'portfolio-1',
-    couple: 'Ananya & Vikram',
-    venue: 'Umaid Bhawan Palace, Jodhpur',
-    guests: '450 Guests',
-    theme: 'Royal Palace Gold',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'WedWebStudio created our dream website! Our guests loved the interactive maps and multi-day itinerary.',
-    link: 'https://demo.wedwebstudio.in'
-  },
-  {
-    id: 'portfolio-2',
-    couple: 'Rohan & Meera',
-    venue: 'Taj Lake Palace, Udaipur',
-    guests: '300 Guests',
-    theme: 'Floral Romance',
-    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'Delivered in 24 hours. Every guest complimented the background music and RSVP form.',
-    link: 'https://demo.wedwebstudio.in'
-  },
-  {
-    id: 'portfolio-3',
-    couple: 'Karan & Tanya',
-    venue: 'Taj Falaknuma, Hyderabad',
-    guests: '600 Guests',
-    theme: 'Midnight Gold',
-    image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'Super convenient for our international guests coming to Hyderabad.',
-    link: 'https://demo.wedwebstudio.in'
-  },
-  {
-    id: 'portfolio-4',
-    couple: 'Dev & Natasha',
-    venue: 'Alila Fort Bishangarh, Jaipur',
-    guests: '250 Guests',
-    theme: 'Minimalist Ivory',
-    image: 'https://images.unsplash.com/photo-1545232979-fbf34fc30907?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'Clean, elegant, and fast. Highly recommended!',
-    link: 'https://demo.wedwebstudio.in'
-  }
 ];
 
 export const TESTIMONIALS = [

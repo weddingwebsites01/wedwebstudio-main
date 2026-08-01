@@ -1,9 +1,10 @@
 import React from 'react';
-import { ExternalLink, Sparkles, Check, ArrowRight, MessageCircle } from 'lucide-react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
+import { ExternalLink, Sparkles, Check, MessageCircle } from 'lucide-react';
 
 export default function LiveDemoShowcase() {
-  const DEMO_URL = "https://demo.wedwebstudio.in/";
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
+  const DEMO_URL = SITE_CONFIG.defaultDemoUrl;
+  const WHATSAPP_LINK = getWhatsAppLink();
 
   return (
     <section id="demo" className="py-20 lg:py-28 bg-[#1B1B1B] text-white relative overflow-hidden">
@@ -24,14 +25,14 @@ export default function LiveDemoShowcase() {
           </p>
         </div>
 
-        {/* Clean Luxury Showcase Card */}
+        {/* Clean Showcase Card */}
         <div className="max-w-4xl mx-auto bg-gradient-to-br from-white/10 to-white/5 p-8 sm:p-12 rounded-3xl border border-white/20 shadow-2xl backdrop-blur-md text-center">
           <div className="w-16 h-16 rounded-2xl bg-[#C8A96A] text-[#1B1B1B] flex items-center justify-center mx-auto mb-6 shadow-gold-glow">
             <Sparkles className="w-8 h-8" />
           </div>
 
           <h3 className="font-heading text-2xl sm:text-4xl font-bold text-white mb-3">
-            Explore the Official WedWebStudio Demo
+            Explore the Official {SITE_CONFIG.brandName} Demo
           </h3>
           <p className="text-sm sm:text-base text-gray-300 max-w-xl mx-auto font-light mb-8">
             Click below to open our live interactive website demo in a new tab. Experience real-time RSVP submission, event schedules, maps, and romantic music.

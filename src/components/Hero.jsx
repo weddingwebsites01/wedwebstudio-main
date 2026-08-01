@@ -1,9 +1,10 @@
 import React from 'react';
+import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
 import { Play, ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 
 export default function Hero() {
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
-  const DEMO_URL = "https://demo.wedwebstudio.in/";
+  const WHATSAPP_LINK = getWhatsAppLink();
+  const DEMO_URL = SITE_CONFIG.defaultDemoUrl;
 
   return (
     <section className="relative min-h-[85vh] lg:min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden flex flex-col justify-center bg-[#FAF8F5]">
@@ -27,7 +28,7 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#C8A96A]/40 text-[#1B1B1B] shadow-sm mb-6 animate-fade-up backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
             <span className="text-xs font-semibold uppercase tracking-wider text-[#1B1B1B]">
-              WEDWEBSTUDIO INVITATIONS
+              {SITE_CONFIG.brandName.toUpperCase()} INVITATIONS
             </span>
           </div>
 

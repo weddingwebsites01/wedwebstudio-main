@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getWhatsAppLink } from '../config/siteConfig';
 import { MessageCircle, ArrowUp, Volume2, VolumeX } from 'lucide-react';
 
 export default function StickyWidgets() {
@@ -6,7 +7,7 @@ export default function StickyWidgets() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [ambientAudio, setAmbientAudio] = useState(false);
 
-  const WHATSAPP_LINK = "https://wa.me/919653915659?text=Hi%2C%20I%27m%20interested%20in%20getting%20a%20wedding%20website.%20Please%20share%20the%20details.";
+  const WHATSAPP_LINK = getWhatsAppLink();
 
   useEffect(() => {
     const handleScroll = () => {
