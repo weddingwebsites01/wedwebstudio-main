@@ -200,7 +200,7 @@ export const PORTFOLIO_ITEMS = [
     venue: 'Taj Lake Palace, Udaipur',
     guests: '300 Guests',
     theme: 'Floral Romance',
-    image: '/images/event_decor.jpg',
+    image: '/event_decor.jpg',
     testimonial: 'Delivered in 24 hours. Every guest complimented the background music and RSVP form.',
     demoUrl: 'https://storybook.wedwebstudio.in/'
   },
