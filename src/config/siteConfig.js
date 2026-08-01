@@ -72,8 +72,8 @@ export const DEMO_TEMPLATES = [
     name: 'Udaipur Garden Bloom',
     category: 'Floral',
     tagline: 'Soft pastel watercolours, delicate botanicals & floating petals.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80',
+    demoUrl: 'https://storybook.wedwebstudio.in/',
+    heroImage: '/images/event_decor.jpg',
     colorScheme: ['#D9A5A5', '#FAF8F5', '#886262'],
     popular: true,
     features: ['Floral Motion', 'Love Story Timeline', 'Accommodation Details', 'Dress Code Guide']
