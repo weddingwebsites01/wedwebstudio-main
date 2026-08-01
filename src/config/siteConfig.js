@@ -220,7 +220,7 @@ export const PORTFOLIO_ITEMS = [
     venue: 'Alila Fort Bishangarh, Jaipur',
     guests: '250 Guests',
     theme: 'Minimalist Ivory',
-    image: 'https://images.unsplash.com/photo-1545232979-fbf34fc30907?auto=format&fit=crop&w=800&q=80',
+    image: 'https://unsplash.com/photos/man-in-gray-suit-and-woman-in-white-wedding-dress-1Bs2sZ9fD2Q',
     testimonial: 'Clean, elegant, and fast. Highly recommended!',
     demoUrl: 'https://demo.wedwebstudio.in/'
   }
