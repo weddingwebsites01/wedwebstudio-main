@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Instagram, Facebook, Twitter, Mail, CheckCircle2 } from 'lucide-react';
+import { getWhatsAppLink } from '../config/siteConfig';
+import { Sparkles, Instagram, Facebook, Twitter, Mail, CheckCircle2 } from 'lucide-react';
 
-export default function Footer({ setActivePage, onOpenInquiry }) {
+export default function Footer({ setActivePage }) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  const WHATSAPP_LINK = getWhatsAppLink();
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -32,13 +35,13 @@ export default function Footer({ setActivePage, onOpenInquiry }) {
             </div>
 
             <p className="text-xs sm:text-sm text-gray-400 font-light max-w-sm leading-relaxed mb-6">
-              We craft haute-couture, interactive digital wedding websites & invitations for discerning couples celebrating in India and worldwide destinations.
+              Beautiful, interactive wedding websites designed around your story. Delivered within 24 hours starting at ₹1,999.
             </p>
 
             {/* Newsletter */}
             <form onSubmit={handleSubscribe} className="max-w-sm">
               <label className="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
-                Subscribe for Wedding Design Inspiration
+                Subscribe for Wedding Inspiration
               </label>
               <div className="flex gap-2">
                 <input
@@ -64,29 +67,27 @@ export default function Footer({ setActivePage, onOpenInquiry }) {
             </form>
           </div>
 
-          {/* Column 2: Templates */}
+          {/* Column 2: Demos */}
           <div>
-            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Templates</h4>
+            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Live Demos</h4>
             <ul className="space-y-2.5 text-xs text-gray-400 font-light">
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Royal Palace Jaipur</button></li>
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Minimalist Ivory</button></li>
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Udaipur Garden Bloom</button></li>
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Heritage Marigold</button></li>
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Midnight Gold Luxury</button></li>
-              <li><button onClick={() => setActivePage('templates')} className="hover:text-white transition-colors">Goa Coastal Sun</button></li>
+              <li><a href="https://demo.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Elegant Demo ↗</a></li>
+              <li><a href="https://kresort.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Luxury Demo ↗</a></li>
+              <li><a href="https://moon.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Moon Demo ↗</a></li>
+              <li><a href="https://storybook.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Storybook Demo ↗</a></li>
             </ul>
           </div>
 
           {/* Column 3: Navigation */}
           <div>
-            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Company</h4>
+            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Navigation</h4>
             <ul className="space-y-2.5 text-xs text-gray-400 font-light">
+              <li><button onClick={() => setActivePage('home')} className="hover:text-white transition-colors">Home</button></li>
+              <li><button onClick={() => setActivePage('demos')} className="hover:text-white transition-colors">Featured Demos</button></li>
+              <li><button onClick={() => setActivePage('how-it-works')} className="hover:text-white transition-colors">How It Works</button></li>
+              <li><button onClick={() => setActivePage('pricing')} className="hover:text-white transition-colors">Pricing Packages</button></li>
               <li><button onClick={() => setActivePage('about')} className="hover:text-white transition-colors">About WedWebStudio</button></li>
-              <li><button onClick={() => setActivePage('features')} className="hover:text-white transition-colors">Features Overview</button></li>
-              <li><button onClick={() => setActivePage('pricing')} className="hover:text-white transition-colors">Pricing Tiers</button></li>
-              <li><button onClick={() => setActivePage('portfolio')} className="hover:text-white transition-colors">Real Weddings Portfolio</button></li>
-              <li><button onClick={() => setActivePage('blog')} className="hover:text-white transition-colors">Wedding Insights Blog</button></li>
-              <li><button onClick={onOpenInquiry} className="hover:text-white transition-colors">Custom Inquiry</button></li>
+              <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Order on WhatsApp</a></li>
             </ul>
           </div>
 
@@ -95,7 +96,7 @@ export default function Footer({ setActivePage, onOpenInquiry }) {
             <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Support & Legal</h4>
             <ul className="space-y-2.5 text-xs text-gray-400 font-light">
               <li><button onClick={() => setActivePage('faq')} className="hover:text-white transition-colors">Help Center & FAQ</button></li>
-              <li><button onClick={() => setActivePage('contact')} className="hover:text-white transition-colors">Contact Concierge</button></li>
+              <li><button onClick={() => setActivePage('contact')} className="hover:text-white transition-colors">Contact Us</button></li>
               <li><button onClick={() => setActivePage('privacy')} className="hover:text-white transition-colors">Privacy Policy</button></li>
               <li><button onClick={() => setActivePage('terms')} className="hover:text-white transition-colors">Terms of Service</button></li>
               <li><button onClick={() => setActivePage('refund')} className="hover:text-white transition-colors">Refund Policy</button></li>
@@ -105,7 +106,7 @@ export default function Footer({ setActivePage, onOpenInquiry }) {
 
         {/* Bottom copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-light gap-4">
-          <p>© {new Date().getFullYear()} WedWebStudio Technologies Pvt. Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} WedWebStudio. All rights reserved.</p>
 
           <div className="flex items-center gap-4">
             <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
@@ -117,7 +118,7 @@ export default function Footer({ setActivePage, onOpenInquiry }) {
             <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
               <Twitter className="w-4 h-4" />
             </a>
-            <a href="mailto:hello@wedweb.studio" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
+            <a href="mailto:concierge@wedwebstudio.in" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
               <Mail className="w-4 h-4" />
             </a>
           </div>

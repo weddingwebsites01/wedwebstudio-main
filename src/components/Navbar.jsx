@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
+import { getWhatsAppLink } from '../config/siteConfig';
 import { Sparkles, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function Navbar({ activePage, setActivePage }) {
@@ -22,9 +22,9 @@ export default function Navbar({ activePage, setActivePage }) {
 
   const navItems = [
     { label: 'Home', page: 'home' },
-    { label: 'Live Demo', page: 'demo' },
+    { label: 'How It Works', page: 'how-it-works' },
     { label: 'Features', page: 'features' },
-    { label: 'Portfolio', page: 'portfolio' },
+    { label: 'Live Demos', page: 'demos' },
     { label: 'Pricing', page: 'pricing' },
     { label: 'Testimonials', page: 'testimonials' },
     { label: 'FAQ', page: 'faq' },
@@ -67,7 +67,7 @@ export default function Navbar({ activePage, setActivePage }) {
                 WedWeb<span className="text-[#C8A96A] italic font-normal">Studio</span>
               </span>
               <span className="text-[10px] tracking-widest uppercase text-[#666666] font-sans font-medium block">
-                ELEGANT WEDDING WEBSITES
+                WEDDING WEBSITES
               </span>
             </div>
           </button>
@@ -78,7 +78,7 @@ export default function Navbar({ activePage, setActivePage }) {
               <button
                 key={item.page}
                 onClick={() => handleNavClick(item.page)}
-                className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${
+                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 ${
                   activePage === item.page
                     ? 'bg-[#1B1B1B] text-[#C8A96A] shadow-sm'
                     : 'text-[#666666] hover:text-[#1B1B1B] hover:bg-black/5'
@@ -104,9 +104,9 @@ export default function Navbar({ activePage, setActivePage }) {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 text-sm font-semibold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-full transition-all duration-300 shadow-md flex items-center gap-2 group"
+              className="px-6 py-2.5 text-xs font-bold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-full transition-all duration-300 shadow-md flex items-center gap-2 group"
             >
-              Get My Wedding Website
+              Create My Wedding Website ❤️
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
@@ -148,7 +148,7 @@ export default function Navbar({ activePage, setActivePage }) {
                 className="w-full py-3.5 text-center text-sm font-bold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                Get My Wedding Website
+                Create My Wedding Website ❤️
               </a>
             </div>
           </div>

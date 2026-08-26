@@ -2,13 +2,15 @@
  * WEDWEBSTUDIO SITE CONFIGURATION FILE
  * 
  * Edit this file to easily customize site settings, contact details, prices,
- * and add multiple live demo links for your wedding website templates.
+ * and live demo links for your wedding website templates.
  */
 
 export const SITE_CONFIG = {
   // Brand Information
   brandName: "WedWebStudio",
-  tagline: "India's Most Beautiful Wedding Websites Starting at ₹1500",
+  tagline: "Your Wedding Deserves More Than a Digital Invitation.",
+  supportingText: "Beautiful, interactive wedding websites designed around your story.",
+  startingPriceBadge: "Starting at ₹1,999 / $25 USD",
   
   // WhatsApp & Contact Details
   whatsappNumber: "919653915659",
@@ -16,117 +18,67 @@ export const SITE_CONFIG = {
   contactEmail: "concierge@wedwebstudio.in",
   contactPhone: "+91 9653915659",
   
-  // Main Live Demo Link
-  defaultDemoUrl: "https://demo.wedwebstudio.in/",
-
-  // Trust Badges displayed across the site
-  trustBadges: [
-    "Delivered within 24 Hours",
-    "100% Mobile Optimized",
-    "Unlimited Edits",
-    "Custom Domain Ready"
-  ],
-
-  // Compact Trust Cards
-  trustCards: [
-    { title: "Fast Delivery", subtitle: "Your complete wedding website ready within 24 hours." },
-    { title: "Unlimited Edits", subtitle: "Free revisions for event timings, photos, and guest details." },
-    { title: "Mobile Optimized", subtitle: "Flawless responsive performance on every smartphone & tablet." },
-    { title: "Custom Domain Support", subtitle: "Personalized wedding domain (e.g. www.aaravanddiya.com)." },
-    { title: "Secure Hosting", subtitle: "High-speed cloud hosting with optional VIP passcode privacy." }
-  ]
+  // Default Demo Link
+  defaultDemoUrl: "https://demo.wedwebstudio.in",
 };
 
 /**
- * DEMO WEBSITES & TEMPLATE COLLECTION
- * 
- * To add a new demo website:
- * 1. Add a new object to this array.
- * 2. Set `demoUrl` to your new website link (e.g., "https://royal.wedwebstudio.in" or "https://demo.wedwebstudio.in/theme-2").
+ * THE 4 MAIN SALES DEMO WEBSITES
+ * Replaced thumbnails with newly added images:
+ * - demo.wedwebstudio.in -> /demo.webp
+ * - kresort.wedwebstudio.in -> /kresort.png
+ * - moon.wedwebstudio.in -> /moon.png (Renamed from Moon to "Modern Starlight")
+ * - storybook.wedwebstudio.in -> /storybook.jpg
  */
-export const DEMO_TEMPLATES = [
+export const DEMO_WEBSITES = [
   {
-    id: 'royal-palace',
-    name: 'Royal Palace Jaipur',
-    category: 'Royal',
-    tagline: 'Regal grandeur with intricate gold foil aesthetics & palace motifs.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80',
-    colorScheme: ['#C8A96A', '#1B1B1B', '#FAF8F5'],
-    popular: true,
-    features: ['Royal Mandap Design', 'Multi-day Event Timeline', 'Palace Map Navigation', 'Guest Blessing Wall']
+    id: 'elegant',
+    name: 'Classic Elegant',
+    subtitle: 'Classic & refined single or multi-event design with subtle gold accents.',
+    demoUrl: 'https://demo.wedwebstudio.in',
+    heroImage: '/demo.webp',
+    badge: 'Classic Favorite'
   },
   {
-    id: 'minimal-romance',
-    name: 'Minimalist Ivory',
-    category: 'Minimal',
-    tagline: 'Modern high-fashion editorial feel with clean typography & subtle motion.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
-    colorScheme: ['#1B1B1B', '#666666', '#FAF8F5'],
-    popular: false,
-    features: ['Editorial Layout', 'Instant WhatsApp RSVP', 'Minimal Photo Gallery', 'Background Audio Player']
+    id: 'luxury',
+    name: 'Royal Resort',
+    subtitle: 'High-fashion aesthetic for grand resort & palace wedding celebrations.',
+    demoUrl: 'https://kresort.wedwebstudio.in',
+    heroImage: '/kresort.png',
+    badge: 'Resort & Palace'
   },
   {
-    id: 'floral-romance',
-    name: 'Udaipur Garden Bloom',
-    category: 'Floral',
-    tagline: 'Soft pastel watercolours, delicate botanicals & floating petals.',
-    demoUrl: 'https://storybook.wedwebstudio.in/',
-    heroImage: '/images/event_decor.jpg',
-    colorScheme: ['#D9A5A5', '#FAF8F5', '#886262'],
-    popular: true,
-    features: ['Floral Motion', 'Love Story Timeline', 'Accommodation Details', 'Dress Code Guide']
+    id: 'modern',
+    name: 'Modern Starlight',
+    subtitle: 'Sleek, romantic dark-mode theme with glowing starlight aesthetics.',
+    demoUrl: 'https://moon.wedwebstudio.in',
+    heroImage: '/moon.png',
+    badge: 'Modern Dark Mode'
   },
   {
-    id: 'traditional-heritage',
-    name: 'Heritage Marigold',
-    category: 'Traditional',
-    tagline: 'Vibrant celebratory warmth with royal vermillion & brass accents.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1545232979-fbf34fc30907?auto=format&fit=crop&w=1000&q=80',
-    colorScheme: ['#B85042', '#E7E8D1', '#A77044'],
-    popular: false,
-    features: ['Traditional Music', 'Custom QR Code', 'RSVP Dietary Filter', 'Gift Registry Link']
-  },
-  {
-    id: 'luxury-velvet',
-    name: 'Midnight Gold',
-    category: 'Luxury',
-    tagline: 'Sleek dark-mode elegance for evening galas & cocktail receptions.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
-    colorScheme: ['#141414', '#C8A96A', '#333333'],
-    popular: true,
-    features: ['Glow Accents', 'Live Stream Link', 'VIP RSVP Passcode', 'Interactive Venue Map']
-  },
-  {
-    id: 'modern-riviera',
-    name: 'Goa Coastal Sun',
-    category: 'Modern',
-    tagline: 'Effortless destination vibe with warm sunlight & ocean hues.',
-    demoUrl: 'https://demo.wedwebstudio.in/',
-    heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-    colorScheme: ['#3A6073', '#F2ECE4', '#C8A96A'],
-    popular: false,
-    features: ['Flight & Hotel Info', 'Schedule Reminder', 'Live Weather Forecast', 'Guest Photo Pool']
+    id: 'storybook',
+    name: 'Editorial Storybook',
+    subtitle: 'Charming editorial layout showcasing your love story & event timeline.',
+    demoUrl: 'https://storybook.wedwebstudio.in',
+    heroImage: '/storybook.jpg',
+    badge: 'Love Story'
   }
 ];
 
 /**
- * PRICING TIERS
+ * EXACT PRICING TIERS (WITH BOTH INR & USD FOR WORLDWIDE CLIENTS)
  */
 export const PRICING_TIERS = [
   {
-    id: 'starter',
-    name: 'Starter',
-    subtitle: 'Essential single-event digital invitation for quick announcements.',
-    priceINR: '₹1,500',
-    priceUSD: '$20',
+    id: 'elegant',
+    name: 'Elegant',
+    subtitle: 'Essential single or multi-event wedding website for quick announcements.',
+    priceINR: '₹1,999',
+    priceUSD: '$25 USD',
     delivery: '24 Hour Delivery',
     popular: false,
     features: [
-      'Single Page Wedding Website',
+      'Personalized Wedding Website',
       'Live Event Countdown Timer',
       'Google Maps Venue Navigation',
       'WhatsApp One-Click Sharing',
@@ -134,21 +86,21 @@ export const PRICING_TIERS = [
       '24 Hour Express Delivery',
       'Active for 6 Months'
     ],
-    ctaText: 'Book on WhatsApp'
+    ctaText: 'Create My Wedding Website ❤️'
   },
   {
-    id: 'premium',
-    name: 'Premium',
-    subtitle: 'Our most popular multi-event digital wedding website suite.',
-    priceINR: '₹4,000',
-    priceUSD: '$50',
+    id: 'personalized',
+    name: 'Personalized',
+    subtitle: 'Our most popular multi-event interactive wedding website suite.',
+    priceINR: '₹4,999',
+    priceUSD: '$65 USD',
     delivery: '24 Hour Delivery',
     popular: true,
     badge: 'MOST POPULAR',
     features: [
-      'Everything in Starter +',
+      'Everything in Elegant +',
       'Multi-Day Event Timeline & Dress Codes',
-      'Interactive RSVP with Google Sheet Sync',
+      'Interactive RSVP with Instant Sync',
       'High-Res Photo & Video Gallery',
       'Interactive Love Story Timeline',
       'Hotel & Accommodation Details',
@@ -156,78 +108,62 @@ export const PRICING_TIERS = [
       'Custom Printable QR Code',
       'Unlimited Edits & 1 Year Active Hosting'
     ],
-    ctaText: 'Get My Wedding Website'
+    ctaText: 'Create My Wedding Website ❤️'
   },
   {
-    id: 'royal',
-    name: 'Royal',
-    subtitle: 'Bespoke custom design with custom domain & concierge support.',
-    priceINR: '₹8,000',
-    priceUSD: '$99',
+    id: 'luxury',
+    name: 'Luxury',
+    subtitle: 'Bespoke tailor-made design with custom domain & white-glove support.',
+    priceINR: '₹9,500',
+    priceUSD: '$120 USD',
     delivery: '24-48 Hour Delivery',
     popular: false,
     features: [
-      'Everything in Premium +',
+      'Everything in Personalized +',
       '100% Custom Bespoke Design',
       'Custom Domain Setup (.com / .in)',
       'VIP Passcode Protection for Guests',
       'Live Stream YouTube / Zoom Integration',
       'Guest Photo Upload Pool & Blessing Wall',
-      'Dedicated WhatsApp Concierge Support',
+      'Dedicated WhatsApp Support',
       'Lifetime Archival Hosting'
     ],
-    ctaText: 'Book on WhatsApp'
+    ctaText: 'Create My Wedding Website ❤️'
   }
 ];
 
 /**
- * REAL WEDDING PORTFOLIO WITH SPECIFIC DEMO LINKS
+ * ESSENTIAL FAQ QUESTIONS
  */
-export const PORTFOLIO_ITEMS = [
+export const ESSENTIAL_FAQS = [
   {
-    id: 'portfolio-1',
-    couple: 'Ananya & Vikram',
-    venue: 'Umaid Bhawan Palace, Jodhpur',
-    guests: '450 Guests',
-    theme: 'Royal Palace Gold',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'WedWebStudio created our dream website! Our guests loved the interactive maps and multi-day itinerary.',
-    demoUrl: 'https://demo.wedwebstudio.in/'
+    q: 'Can I use my own photos?',
+    a: 'Yes! You can share your pre-wedding photos, couple pictures, and event banners. We optimize them beautifully for your website.'
   },
   {
-    id: 'portfolio-2',
-    couple: 'Rohan & Meera',
-    venue: 'Taj Lake Palace, Udaipur',
-    guests: '300 Guests',
-    theme: 'Floral Romance',
-    image: '/event_decor.jpg',
-    testimonial: 'Delivered in 24 hours. Every guest complimented the background music and RSVP form.',
-    demoUrl: 'https://storybook.wedwebstudio.in/'
+    q: 'Will it work on mobile?',
+    a: '100% yes. All our wedding websites are engineered specifically for smartphones, ensuring flawless speed and touch responsiveness on iPhone & Android.'
   },
   {
-    id: 'portfolio-3',
-    couple: 'Karan & Tanya',
-    venue: 'Taj Falaknuma, Hyderabad',
-    guests: '600 Guests',
-    theme: 'Midnight Gold',
-    image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
-    testimonial: 'Super convenient for our international guests coming to Hyderabad.',
-    demoUrl: 'https://demo.wedwebstudio.in/'
+    q: 'Can I pay in USD or international currencies?',
+    a: 'Yes! We accept payments worldwide in USD ($), INR (₹), GBP (£), EUR (€), and AED via credit/debit card or international transfer.'
   },
   {
-    id: 'portfolio-4',
-    couple: 'Dev & Natasha',
-    venue: 'Alila Fort Bishangarh, Jaipur',
-    guests: '250 Guests',
-    theme: 'Minimalist Ivory',
-    image: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    testimonial: 'Clean, elegant, and fast. Highly recommended!',
-    demoUrl: 'https://demo.wedwebstudio.in/'
+    q: 'Can I share it with my guests?',
+    a: 'Yes! You receive a clean website link and a high-resolution QR code that you can share instantly on WhatsApp, Instagram, or print inside physical boxes.'
+  },
+  {
+    q: 'Can I add multiple wedding events?',
+    a: 'Absolutely. You can include separate sections or tabs for Haldi, Mehendi, Sangeet, Pheras, Reception, and Cocktail events with timings and dress codes.'
+  },
+  {
+    q: 'What happens after I order?',
+    a: 'Once you message us on WhatsApp, we take your event details and photos. Your customized live website draft is ready within 24 hours!'
   }
 ];
 
 /**
- * HELPER UTILITIES
+ * HELPER UTILITY FOR WHATSAPP LINK
  */
 export const getWhatsAppLink = (customMessage) => {
   const msg = customMessage || SITE_CONFIG.whatsappDefaultMessage;

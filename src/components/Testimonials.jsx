@@ -11,7 +11,7 @@ export default function Testimonials() {
             HAPPY COUPLES & REVIEWS
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1B1B1B]">
-            Trusted by 350+ Happy Couples
+            Trusted by 750+ Happy Couples
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#666666] font-light">
             Read how couples and families created stress-free digital experiences for their wedding guests.

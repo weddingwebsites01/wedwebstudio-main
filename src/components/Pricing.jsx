@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PRICING_TIERS, getWhatsAppLink } from '../data/mockData';
-import { Check, Clock, ArrowRight, MessageCircle } from 'lucide-react';
+import { Check, Clock, ArrowRight, MessageCircle, Globe } from 'lucide-react';
 
 export default function Pricing() {
   const [currency, setCurrency] = useState('INR'); // INR or USD
@@ -11,36 +11,37 @@ export default function Pricing() {
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-bold uppercase tracking-widest text-[#C8A96A] block mb-2">
-            TRANSPARENT PRICING
+            TRANSPARENT WORLDWIDE PRICING
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1B1B1B]">
-            Affordable Packages for Every Celebration
+            Affordable Packages for Couples Worldwide
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#666666] font-light">
-            One-time transparent pricing. Zero hidden fees, zero recurring monthly subscriptions.
+            One-time transparent pricing in INR & USD. Zero hidden fees, zero monthly subscriptions.
           </p>
 
           {/* Currency Switcher */}
           <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-full border border-[#ECECEC] shadow-sm">
             <button
               onClick={() => setCurrency('INR')}
-              className={`px-5 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
                 currency === 'INR'
                   ? 'bg-[#1B1B1B] text-[#C8A96A] shadow'
                   : 'text-[#666666] hover:text-[#1B1B1B]'
               }`}
             >
-              Indian Rupee (₹ INR)
+              <span>🇮🇳 Indian Rupee (₹)</span>
             </button>
             <button
               onClick={() => setCurrency('USD')}
-              className={`px-5 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
                 currency === 'USD'
                   ? 'bg-[#1B1B1B] text-[#C8A96A] shadow'
                   : 'text-[#666666] hover:text-[#1B1B1B]'
               }`}
             >
-              US Dollar ($ USD)
+              <Globe className="w-3.5 h-3.5" />
+              <span>🌐 US Dollar ($)</span>
             </button>
           </div>
         </div>
@@ -48,7 +49,7 @@ export default function Pricing() {
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto">
           {PRICING_TIERS.map((tier) => {
-            const whatsappLink = getWhatsAppLink(`Hi, I'm interested in the ${tier.name} package (${tier.priceINR}). Please share details.`);
+            const whatsappLink = getWhatsAppLink(`Hi, I'm interested in the ${tier.name} package (${tier.priceINR} / ${tier.priceUSD}). Please share details.`);
 
             return (
               <div
@@ -82,14 +83,21 @@ export default function Pricing() {
                     {tier.subtitle}
                   </p>
 
-                  {/* Price Display */}
+                  {/* Dual Price Display (INR & USD) */}
                   <div className="mb-8 pb-6 border-b border-gray-200/20">
-                    <span className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
-                      {currency === 'INR' ? tier.priceINR : tier.priceUSD}
-                    </span>
-                    <span className={`text-xs font-medium ml-2 ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
-                      / one-time payment
-                    </span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
+                        {currency === 'INR' ? tier.priceINR : tier.priceUSD}
+                      </span>
+                      <span className={`text-xs font-medium ${tier.popular ? 'text-gray-300' : 'text-[#666666]'}`}>
+                        / one-time
+                      </span>
+                    </div>
+                    {/* Secondary currency equivalent badge */}
+                    <div className="mt-2 text-xs font-medium text-[#C8A96A] flex items-center gap-1.5">
+                      <span>Approx {currency === 'INR' ? tier.priceUSD : tier.priceINR}</span>
+                      <span className="text-[10px] opacity-75">(Global Clients Accepted)</span>
+                    </div>
                   </div>
 
                   {/* Feature Bullet List */}

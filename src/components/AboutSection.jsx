@@ -6,12 +6,12 @@ export default function AboutSection() {
   const WHATSAPP_LINK = getWhatsAppLink();
 
   return (
-    <section id="about" className="py-20 bg-[#FAF8F5] border-t border-[#ECECEC]">
+    <section id="about" className="py-16 lg:py-20 bg-white border-t border-[#ECECEC]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white p-8 sm:p-12 rounded-3xl border border-[#ECECEC] shadow-luxury flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="bg-[#FAF8F5] p-8 sm:p-12 rounded-3xl border border-[#ECECEC] shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
           
           <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#C8A96A]/40 rounded-full text-xs font-semibold text-[#1B1B1B]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#C8A96A]/40 rounded-full text-xs font-semibold text-[#1B1B1B]">
               <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
               ABOUT {SITE_CONFIG.brandName.toUpperCase()}
             </div>
@@ -21,11 +21,11 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#555555] font-light leading-relaxed">
-              At <strong className="text-[#1B1B1B]">{SITE_CONFIG.brandName}</strong>, we create elegant, modern, and personalized wedding websites that help couples share their special day beautifully with guests worldwide. From RSVP management to event timelines and Google Maps directions, we make wedding invitations interactive, memorable, and stress-free.
+              At <strong className="text-[#1B1B1B]">{SITE_CONFIG.brandName}</strong>, we craft elegant, modern, and personalized wedding websites that help couples share their special day beautifully with family and friends. From interactive RSVP management to event timelines and Google Maps directions, we make wedding invitations memorable and effortless.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold text-[#1B1B1B]">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C8A96A]" /> 24-Hour Turnaround</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C8A96A]" /> 24-Hour Express Delivery</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C8A96A]" /> 100% Mobile Friendly</span>
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C8A96A]" /> Unlimited Revisions</span>
             </div>
@@ -38,8 +38,8 @@ export default function AboutSection() {
               rel="noopener noreferrer"
               className="w-full md:w-auto px-8 py-4 bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B] font-bold text-xs rounded-full transition-all shadow-md flex items-center justify-center gap-2 group"
             >
-              <MessageCircle className="w-4 h-4 text-[#C8A96A] group-hover:text-[#1B1B1B]" />
-              Start Your Wedding Website
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              Create My Wedding Website ❤️
             </a>
           </div>
 

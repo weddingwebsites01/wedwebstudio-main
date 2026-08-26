@@ -1,30 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import LiveDemoShowcase from './components/LiveDemoShowcase';
-import TrustedStats from './components/TrustedStats';
+import HowItWorks from './components/HowItWorks';
 import Features from './components/Features';
-import Portfolio from './components/Portfolio';
+import LiveDemoShowcase from './components/LiveDemoShowcase';
 import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import AboutSection from './components/AboutSection';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
-import LiveDemoModal from './components/LiveDemoModal';
-import InquiryModal from './components/InquiryModal';
-import { AboutPage, ContactPage, LegalPage } from './components/SecondaryPages';
 import StickyWidgets from './components/StickyWidgets';
+import { AboutPage, ContactPage, LegalPage } from './components/SecondaryPages';
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
-  const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['home', 'demo', 'features', 'portfolio', 'pricing', 'testimonials', 'faq', 'about', 'contact', 'privacy', 'terms', 'refund'].includes(hash)) {
+      if (hash && ['home', 'how-it-works', 'features', 'demos', 'pricing', 'testimonials', 'faq', 'about', 'contact', 'privacy', 'terms', 'refund'].includes(hash)) {
         setActivePage(hash);
       }
     };
@@ -47,45 +42,42 @@ export default function App() {
         setActivePage={handlePageChange}
       />
 
-      {/* Main Streamlined Homepage & Router */}
+      {/* Main Streamlined Conversion Homepage in User Specified Sequence */}
       <main>
         {activePage === 'home' && (
           <>
             {/* 1. Hero Section */}
             <Hero />
 
-            {/* 2. Live Demo Section */}
-            <LiveDemoShowcase />
+            {/* 2. How It Works */}
+            <HowItWorks />
 
-            {/* 3. Compact Trust Section */}
-            <TrustedStats />
-
-            {/* 4. Features Section */}
+            {/* 3. Everything Your Guests Need in One Seamless Digital Suite */}
             <Features />
 
-            {/* 5. Portfolio Section */}
-            <Portfolio />
+            {/* 4. Demos (Explore Our Signature Wedding Websites) */}
+            <LiveDemoShowcase />
 
-            {/* 6. Pricing Section */}
+            {/* 5. Prices */}
             <Pricing />
 
-            {/* 7. Testimonials Section */}
+            {/* 6. Trusted by 750+ Happy Couples */}
             <Testimonials />
 
-            {/* 8. FAQ Section */}
+            {/* 7. FAQ Section */}
             <FAQ />
 
-            {/* 9. About WedWebStudio Section */}
+            {/* 8. About WedWebStudio Section */}
             <AboutSection />
 
-            {/* Final CTA Banner */}
+            {/* 9. Final CTA Banner */}
             <FinalCTA />
           </>
         )}
 
-        {activePage === 'demo' && (
+        {activePage === 'how-it-works' && (
           <div className="pt-16">
-            <LiveDemoShowcase />
+            <HowItWorks />
           </div>
         )}
 
@@ -95,9 +87,9 @@ export default function App() {
           </div>
         )}
 
-        {activePage === 'portfolio' && (
+        {activePage === 'demos' && (
           <div className="pt-16">
-            <Portfolio />
+            <LiveDemoShowcase />
           </div>
         )}
 
@@ -131,7 +123,7 @@ export default function App() {
         {activePage === 'privacy' && (
           <LegalPage
             title="Privacy Policy"
-            lastUpdated="July 2026"
+            lastUpdated="August 2026"
             content={
               <>
                 <p>WedWebStudio is committed to protecting the privacy of our couples and their guests. We do not sell, lease, or distribute private guest phone numbers, RSVP logs, or photo uploads to any third party.</p>
@@ -147,12 +139,12 @@ export default function App() {
         {activePage === 'terms' && (
           <LegalPage
             title="Terms of Service"
-            lastUpdated="July 2026"
+            lastUpdated="August 2026"
             content={
               <>
-                <p>By placing an order with WedWebStudio, you agree to our terms of service. All wedding websites remain active for 1 full year from delivery date (or lifetime for Royal packages).</p>
+                <p>By placing an order with WedWebStudio, you agree to our terms of service. All wedding websites remain active for 1 full year from delivery date (or lifetime for Luxury packages).</p>
                 <h3 className="font-heading text-xl font-bold text-[#1B1B1B]">1. Turnaround Time & Revisions</h3>
-                <p>Starter and Premium website packages are delivered within 24 hours. Unlimited text and date revisions are included prior to your wedding day.</p>
+                <p>Elegant and Personalized website packages are delivered within 24 hours. Unlimited text and date revisions are included prior to your wedding day.</p>
               </>
             }
           />
@@ -161,7 +153,7 @@ export default function App() {
         {activePage === 'refund' && (
           <LegalPage
             title="Refund & Satisfaction Policy"
-            lastUpdated="July 2026"
+            lastUpdated="August 2026"
             content={
               <>
                 <p>WedWebStudio offers a 100% Satisfaction Guarantee. If you are not satisfied with your website draft within 48 hours of initial delivery, we offer a full refund minus domain registration fee.</p>
@@ -174,21 +166,7 @@ export default function App() {
       {/* Footer */}
       <Footer setActivePage={handlePageChange} />
 
-      {/* Interactive Modals & Widgets */}
-      <LiveDemoModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-        onOpenInquiry={() => {
-          setIsDemoModalOpen(false);
-          setIsInquiryModalOpen(true);
-        }}
-      />
-
-      <InquiryModal
-        isOpen={isInquiryModalOpen}
-        onClose={() => setIsInquiryModalOpen(false)}
-      />
-
+      {/* Sticky Widgets */}
       <StickyWidgets />
     </div>
   );

@@ -1,104 +1,68 @@
 import {
   SITE_CONFIG,
-  DEMO_TEMPLATES,
+  DEMO_WEBSITES,
   PRICING_TIERS,
-  PORTFOLIO_ITEMS,
+  ESSENTIAL_FAQS,
   getWhatsAppLink
 } from '../config/siteConfig';
 
 export {
   SITE_CONFIG,
-  DEMO_TEMPLATES as TEMPLATES_DATA,
+  DEMO_WEBSITES,
   PRICING_TIERS,
-  PORTFOLIO_ITEMS,
+  ESSENTIAL_FAQS as FAQ_ITEMS,
   getWhatsAppLink
 };
 
-export const FEATURES_LIST = SITE_CONFIG.trustCards ? [
+export const FEATURES_LIST = [
   {
     id: 'rsvp',
     icon: 'CheckCircle2',
     title: 'Instant RSVP Management',
-    desc: 'Seamless guest confirmation with dietary preferences, plus-one management, and real-time Google Sheet sync.'
+    desc: 'Seamless guest confirmation with dietary preferences, plus-one management, and instant sync.'
   },
   {
     id: 'countdown',
     icon: 'Clock',
     title: 'Live Event Countdown',
-    desc: 'An elegant real-time timer building anticipation for your sacred vows down to the precise second.'
+    desc: 'An elegant real-time timer building anticipation for your special day.'
   },
   {
     id: 'maps',
     icon: 'MapPin',
     title: 'Google Maps Navigation',
-    desc: 'Direct 1-click GPS navigation links for palace venues, hotels, and after-party spots.'
+    desc: 'Direct 1-click GPS navigation links for palace venues, resorts, and hotels.'
   },
   {
     id: 'gallery',
     icon: 'Image',
     title: 'HD Photo Gallery',
-    desc: 'Curated high-res pre-wedding shoot gallery plus a live guest photo upload pool for wedding day captures.'
+    desc: 'Curated high-res pre-wedding shoot album plus guest photo sharing.'
   },
   {
     id: 'story',
     icon: 'Heart',
     title: 'Interactive Love Story',
-    desc: 'Share your journey from first glance to proposal with an interactive visual timeline.'
+    desc: 'Share your journey from first glance to proposal with a visual timeline.'
   },
   {
     id: 'schedule',
     icon: 'Calendar',
     title: 'Multi-Day Event Timeline',
-    desc: 'Dedicated itinerary for Haldi, Mehendi, Sangeet, Pheras, and Reception with dress code reminders.'
-  },
-  {
-    id: 'accommodation',
-    icon: 'Building2',
-    title: 'Hotel & Travel Details',
-    desc: 'Help outstation guests with room allocations, airport pickup contacts, and local city guides.'
+    desc: 'Dedicated itinerary for Haldi, Mehendi, Sangeet, Pheras, and Reception with dress codes.'
   },
   {
     id: 'music',
     icon: 'Music',
     title: 'Background Audio Player',
-    desc: 'Autoplay romantic instrumental ragas or custom acoustic melodies as guests view your invitation.'
+    desc: 'Autoplay romantic instrumental melodies as guests view your invitation.'
   },
   {
     id: 'qr',
     icon: 'QrCode',
     title: 'Printable QR Code',
-    desc: 'High-resolution custom vector QR code to print inside physical box invitations & sweet boxes.'
-  },
-  {
-    id: 'responsive',
-    icon: 'Smartphone',
-    title: '100% Mobile Friendly',
-    desc: 'Engineered for smooth performance on every iPhone & Android device with zero lag.'
-  },
-  {
-    id: 'domain',
-    icon: 'Globe',
-    title: 'Custom Domain Setup',
-    desc: 'Personalized domain (e.g. www.aaravanddiya.com) active for 1 full year.'
-  },
-  {
-    id: 'messages',
-    icon: 'MessageSquareHeart',
-    title: 'Digital Blessing Wall',
-    desc: 'Collect heartfelt messages, audio wishes, and blessings from family and friends worldwide.'
+    desc: 'High-resolution custom vector QR code to print inside physical invite boxes.'
   }
-] : [];
-
-export const COMPARISON_TABLE = [
-  { feature: 'Multi-Day Event Timeline (Haldi, Sangeet, Wedding)', paper: '❌ Cluttered Text', pdf: '⚠️ Basic Static Text', web: '✅ Interactive Tabs & Dress Codes' },
-  { feature: 'Interactive RSVP & Guest Tracking', paper: '❌ Manual Calls Required', pdf: '❌ Manual Messages', web: '✅ 1-Click Instant RSVP & Sheet Sync' },
-  { feature: 'Live Venue Google Maps Navigation', paper: '❌ Confusing Printed Map', pdf: '⚠️ Static Link', web: '✅ 1-Click Turn-By-Turn Navigation' },
-  { feature: 'Photo & Video Gallery', paper: '❌ Impossible', pdf: '❌ Low Resolution', web: '✅ High-Res Album & Video Stream' },
-  { feature: 'Instant WhatsApp Sharing', paper: '❌ Postal Delay / Lost Cards', pdf: '⚠️ Large File Attachment', web: '✅ Instant Link & Elegant Card Preview' },
-  { feature: 'Background Music & Motion', paper: '❌ Static Paper', pdf: '❌ Static Document', web: '✅ Romantic Ambient Ragas' },
-  { feature: 'Real-time Updates & Time Changes', paper: '❌ Re-printing Required', pdf: '❌ Re-sending File Required', web: '✅ Live Instant Update Anytime' },
-  { feature: 'Digital Blessing Wall & Guestbook', paper: '❌ Physical Book Only', pdf: '❌ Not Supported', web: '✅ Global Wishes & Audio Notes' },
-  { feature: 'Environmental Impact', paper: '❌ Paper Waste', pdf: '✅ Eco-Friendly', web: '✅ 100% Eco-Friendly' }
 ];
 
 export const TESTIMONIALS = [
@@ -131,59 +95,37 @@ export const TESTIMONIALS = [
   }
 ];
 
-export const FAQ_ITEMS = [
+export const PORTFOLIO_ITEMS = [
   {
-    q: 'How fast will my wedding website be ready?',
-    a: 'Our Starter and Premium wedding websites are delivered within 24 hours after receiving your photos and event details.'
+    id: 'portfolio-1',
+    couple: 'Ananya & Vikram',
+    venue: 'Umaid Bhawan Palace, Jodhpur',
+    theme: 'Elegant Suite',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+    demoUrl: 'https://demo.wedwebstudio.in'
   },
   {
-    q: 'Can guests RSVP directly on the website?',
-    a: 'Yes! Guests can submit their RSVP status, dietary preferences, and plus-one counts with 1 click. You get instant updates synced to a private Google Sheet or WhatsApp notification.'
+    id: 'portfolio-2',
+    couple: 'Rohan & Meera',
+    venue: 'Taj Lake Palace, Udaipur',
+    theme: 'Luxury Suite',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+    demoUrl: 'https://kresort.wedwebstudio.in'
   },
   {
-    q: 'How do I share the website with my guests?',
-    a: 'You will receive a custom link and a downloadable high-res QR code image. You can share it directly on WhatsApp, Email, or print the QR code inside physical invite boxes.'
+    id: 'portfolio-3',
+    couple: 'Karan & Tanya',
+    venue: 'Taj Falaknuma, Hyderabad',
+    theme: 'Moon Suite',
+    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+    demoUrl: 'https://moon.wedwebstudio.in'
   },
   {
-    q: 'Can we password protect our website for privacy?',
-    a: 'Absolutely. We offer passcode protection so only guests with your secret pin can view venue locations, phone numbers, and private photo galleries.'
-  },
-  {
-    q: 'How long will our wedding website stay active online?',
-    a: 'Starter packages are active for 6 months. Premium packages stay live for 1 full year after your wedding date. Royal packages include lifetime archival hosting.'
-  },
-  {
-    q: 'Can we request changes after the website is delivered?',
-    a: 'Yes! We offer unlimited text and timing revisions until your wedding day. If an event timing shifts by 30 minutes, simply message us on WhatsApp and we update it live instantly.'
-  }
-];
-
-export const BLOG_POSTS = [
-  {
-    id: 'digital-invite-etiquette',
-    title: 'Digital Wedding Invitation Etiquette: The Modern Indian Couple Guide',
-    excerpt: 'How to transition gracefully from physical cards to interactive digital suites without offending traditional elders.',
-    date: 'July 2026',
-    readTime: '4 min read',
-    tag: 'Etiquette',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'
-  },
-  {
-    id: 'top-destination-venues',
-    title: 'Top 10 Palaces in Rajasthan for Destination Weddings 2026',
-    excerpt: 'A curated breakdown of Umaid Bhawan, Udaivilas, Rambagh Palace, and Fort Bishangarh with navigation logistics.',
-    date: 'June 2026',
-    readTime: '6 min read',
-    tag: 'Venues',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80'
-  },
-  {
-    id: 'rsvp-management-hacks',
-    title: 'How to Get 95% RSVP Response Rates for 400+ Wedding Guests',
-    excerpt: 'Simple digital strategies using automated WhatsApp reminders and multi-event dietary preference forms.',
-    date: 'June 2026',
-    readTime: '5 min read',
-    tag: 'Planning',
-    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80'
+    id: 'portfolio-4',
+    couple: 'Dev & Natasha',
+    venue: 'Alila Fort Bishangarh, Jaipur',
+    theme: 'Storybook Suite',
+    image: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80',
+    demoUrl: 'https://storybook.wedwebstudio.in'
   }
 ];
