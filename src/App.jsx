@@ -7,6 +7,7 @@ import LiveDemoShowcase from './components/LiveDemoShowcase';
 import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
+import WeddingGuides from './components/WeddingGuides';
 import AboutSection from './components/AboutSection';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
@@ -19,7 +20,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['home', 'how-it-works', 'features', 'demos', 'pricing', 'testimonials', 'faq', 'about', 'contact', 'privacy', 'terms', 'refund'].includes(hash)) {
+      if (hash && ['home', 'how-it-works', 'features', 'demos', 'pricing', 'testimonials', 'faq', 'guides', 'about', 'contact', 'privacy', 'terms', 'refund'].includes(hash)) {
         setActivePage(hash);
       }
     };
@@ -42,7 +43,7 @@ export default function App() {
         setActivePage={handlePageChange}
       />
 
-      {/* Main Streamlined Conversion Homepage in User Specified Sequence */}
+      {/* Main Streamlined Conversion Homepage */}
       <main>
         {activePage === 'home' && (
           <>
@@ -67,10 +68,13 @@ export default function App() {
             {/* 7. FAQ Section */}
             <FAQ />
 
-            {/* 8. About WedWebStudio Section */}
+            {/* 8. SEO Planning & Etiquette Guides */}
+            <WeddingGuides />
+
+            {/* 9. About WedWebStudio Section */}
             <AboutSection />
 
-            {/* 9. Final CTA Banner */}
+            {/* 10. Final CTA Banner */}
             <FinalCTA />
           </>
         )}
@@ -109,6 +113,12 @@ export default function App() {
         {activePage === 'faq' && (
           <div className="pt-16">
             <FAQ />
+          </div>
+        )}
+
+        {activePage === 'guides' && (
+          <div className="pt-16">
+            <WeddingGuides />
           </div>
         )}
 
