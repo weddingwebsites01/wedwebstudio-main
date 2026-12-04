@@ -4,7 +4,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /private/
 
-# Allow AI Search Crawlers for Generative Engine Optimization (GEO)
+# AI Search Crawlers
 User-agent: GPTBot
 Allow: /
 
@@ -20,5 +20,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Sitemap Index File
-Sitemap: https://demo.wedwebstudio.in/sitemap.xml
+Sitemap: https://wedwebstudio.in/sitemap.xml

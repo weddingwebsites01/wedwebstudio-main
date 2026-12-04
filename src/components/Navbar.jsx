@@ -1,156 +1,127 @@
 import React, { useState, useEffect } from 'react';
-import { getWhatsAppLink } from '../config/siteConfig';
 import { Sparkles, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
+import { getWhatsAppLink } from '../config/siteConfig';
 
-export default function Navbar({ activePage, setActivePage }) {
+export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const WHATSAPP_LINK = getWhatsAppLink();
-
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const navItems = [
-    { label: 'Home', page: 'home' },
-    { label: 'How It Works', page: 'how-it-works' },
-    { label: 'Features', page: 'features' },
-    { label: 'Live Demos', page: 'demos' },
-    { label: 'Pricing', page: 'pricing' },
-    { label: 'Testimonials', page: 'testimonials' },
-    { label: 'FAQ', page: 'faq' },
-    { label: 'About', page: 'about' },
+    { label: 'Websites', target: 'designs' },
+    { label: 'Video Invites', target: 'videos' },
+    { label: 'Pricing', target: 'pricing' },
+    { label: 'Reviews', target: 'reviews' },
+    { label: 'FAQ', target: 'faq' }
   ];
 
-  const handleNavClick = (page) => {
-    setActivePage(page);
+  const handleLinkClick = (target) => {
     setMobileMenuOpen(false);
-    if (page === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (currentRoute !== '/') {
+      onNavigate('/');
+      setTimeout(() => {
+        const el = document.getElementById(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
     } else {
-      const section = document.getElementById(page);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
+      const el = document.getElementById(target);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-md py-3 border-b border-[#ECECEC]'
-          : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled || currentRoute !== '/'
+          ? 'bg-[#FBF9F5]/95 backdrop-blur-md shadow-sm py-3 border-b border-[#E8E2D8]'
+          : 'bg-[#FBF9F5]/85 backdrop-blur-sm py-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-4">
           <button
-            onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2.5 text-left group focus:outline-none"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigate('/');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-2 text-left focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1B1B1B] to-[#333333] flex items-center justify-center text-[#C8A96A] shadow-md group-hover:scale-105 transition-transform duration-300 border border-[#C8A96A]/30">
-              <Sparkles className="w-5 h-5 text-[#C8A96A] animate-pulse" />
+            <div className="w-9 h-9 rounded-xl bg-[#161618] flex items-center justify-center text-[#C5A059] border border-[#C5A059]/40">
+              <Sparkles className="w-4 h-4" />
             </div>
-            <div>
-              <span className="font-heading text-2xl font-bold tracking-tight text-[#1B1B1B] block leading-none">
-                WedWeb<span className="text-[#C8A96A] italic font-normal">Studio</span>
-              </span>
-              <span className="text-[10px] tracking-widest uppercase text-[#666666] font-sans font-medium block">
-                WEDDING WEBSITES
-              </span>
-            </div>
+            <span className="font-heading text-2xl font-bold tracking-tight text-[#161618]">
+              WedWeb<span className="text-[#A6803A] italic font-semibold">Studio</span>
+            </span>
           </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur-md px-5 py-2 rounded-full border border-[#ECECEC] shadow-sm">
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <button
-                key={item.page}
-                onClick={() => handleNavClick(item.page)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 ${
-                  activePage === item.page
-                    ? 'bg-[#1B1B1B] text-[#C8A96A] shadow-sm'
-                    : 'text-[#666666] hover:text-[#1B1B1B] hover:bg-black/5'
-                }`}
+                key={item.label}
+                onClick={() => handleLinkClick(item.target)}
+                className="px-3.5 py-2 text-xs font-semibold text-[#4A453E] hover:text-[#161618] rounded-full hover:bg-[#F4EFE6] transition-colors"
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          {/* CTA Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2">
             <a
-              href={WHATSAPP_LINK}
+              href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full border border-[#ECECEC] bg-white text-[#1B1B1B] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-all shadow-sm flex items-center justify-center"
-              title="Chat on WhatsApp"
+              className="px-4 py-2 rounded-full border border-[#E2DBD0] bg-white text-[#161618] text-xs font-semibold hover:border-[#25D366] transition-colors flex items-center gap-1.5"
             >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+              WhatsApp
             </a>
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-2.5 text-xs font-bold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-full transition-all duration-300 shadow-md flex items-center gap-2 group"
+            <button
+              onClick={() => onOpenOrder()}
+              className="px-5 py-2 text-xs font-bold text-white bg-[#161618] hover:bg-[#C5A059] hover:text-[#161618] rounded-full transition-all flex items-center gap-1.5"
             >
-              Create My Wedding Website ❤️
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+              Book Now
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl border border-[#ECECEC] bg-white text-[#1B1B1B] hover:bg-gray-50 transition-colors"
-            aria-label="Toggle Navigation Menu"
+            className="md:hidden p-2 rounded-xl border border-[#E8E2D8] bg-white text-[#161618] min-h-[42px] min-w-[42px] flex items-center justify-center"
+            aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[73px] bg-[#FAF8F5] border-b border-[#ECECEC] shadow-2xl px-6 py-6 transition-all animate-fade-up z-40">
-          <div className="flex flex-col gap-3">
+        <div className="md:hidden fixed inset-x-0 top-[64px] bg-[#FBF9F5] border-b border-[#E8E2D8] shadow-xl px-4 py-4 z-40">
+          <div className="flex flex-col gap-1.5">
             {navItems.map((item) => (
               <button
-                key={item.page}
-                onClick={() => handleNavClick(item.page)}
-                className={`text-left px-4 py-3 text-base font-medium rounded-xl transition-all ${
-                  activePage === item.page
-                    ? 'bg-[#1B1B1B] text-[#C8A96A]'
-                    : 'text-[#1B1B1B] hover:bg-white'
-                }`}
+                key={item.label}
+                onClick={() => handleLinkClick(item.target)}
+                className="text-left px-4 py-2.5 text-sm font-semibold text-[#161618] hover:bg-[#F4EFE6] rounded-xl"
               >
                 {item.label}
               </button>
             ))}
-
-            <div className="pt-4 border-t border-[#ECECEC] flex flex-col gap-3">
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 text-center text-sm font-bold text-[#1B1B1B] bg-[#C8A96A] hover:bg-[#EAD7AA] rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Create My Wedding Website ❤️
-              </a>
-            </div>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenOrder();
+              }}
+              className="mt-2 py-3 rounded-xl bg-[#161618] text-white text-xs font-bold"
+            >
+              Book Now
+            </button>
           </div>
         </div>
       )}

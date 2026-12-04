@@ -1,127 +1,131 @@
-import React, { useState } from 'react';
-import { getWhatsAppLink } from '../config/siteConfig';
-import { Sparkles, Instagram, Facebook, Twitter, Mail, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { SITE_CONFIG, WEDDING_DESIGNS, getWhatsAppLink } from '../config/siteConfig';
+import { Sparkles, MessageCircle } from 'lucide-react';
 
-export default function Footer({ setActivePage }) {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+export default function Footer({ onNavigate, onOpenOrder }) {
+  const featuredDesigns = WEDDING_DESIGNS.slice(0, 5);
 
-  const WHATSAPP_LINK = getWhatsAppLink();
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
-      setTimeout(() => {
-        setSubscribed(false);
-        setNewsletterEmail('');
-      }, 5000);
-    }
+  const openOriginalSample = (sampleUrl) => {
+    window.open(sampleUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <footer className="bg-[#141414] text-white pt-20 pb-12 border-t border-[#333333]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1B1B1B] to-[#333333] flex items-center justify-center text-[#C8A96A] border border-[#C8A96A]/40">
-                <Sparkles className="w-4 h-4 text-[#C8A96A]" />
+    <footer className="bg-[#161618] text-white pt-12 pb-24 md:pb-10 border-t border-[#2A2A2E]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-xl bg-[#C5A059] text-[#161618] flex items-center justify-center">
+                <Sparkles className="w-4 h-4" />
               </div>
-              <span className="font-heading text-2xl font-bold tracking-tight text-white">
-                WedWeb<span className="text-[#C8A96A] italic font-normal">Studio</span>
+              <span className="font-heading text-2xl font-bold text-white">
+                WedWeb<span className="text-[#E5C687] italic font-normal">Studio</span>
               </span>
             </div>
-
-            <p className="text-xs sm:text-sm text-gray-400 font-light max-w-sm leading-relaxed mb-6">
-              Beautiful, interactive wedding websites designed around your story. Delivered within 24 hours starting at ₹1,999.
+            <p className="text-xs text-gray-300 leading-relaxed">
+              Interactive Indian wedding websites (₹1,999–₹9,999) &amp; custom video invitations (₹1,499–₹2,999).
             </p>
+            <div className="flex gap-2 pt-1">
+              <button
+                onClick={() => onOpenOrder()}
+                className="px-4 py-2 rounded-full bg-[#C5A059] text-[#161618] text-xs font-bold"
+              >
+                Book Now
+              </button>
+              <a
+                href={getWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-semibold flex items-center gap-1.5"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
 
-            {/* Newsletter */}
-            <form onSubmit={handleSubscribe} className="max-w-sm">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
-                Subscribe for Wedding Inspiration
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="Enter your email..."
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white/10 border border-white/15 rounded-xl text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#C8A96A]"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2.5 bg-[#C8A96A] text-[#1B1B1B] font-bold rounded-xl text-xs hover:bg-[#EAD7AA] transition-colors shrink-0"
-                >
-                  Join
+          <div>
+            <h3 className="font-heading text-lg font-bold text-[#E5C687] mb-3">Popular Styles</h3>
+            <ul className="space-y-2 text-xs text-gray-300">
+              {featuredDesigns.map((design) => (
+                <li key={design.id}>
+                  <button
+                    onClick={() => openOriginalSample(design.sampleUrl)}
+                    className="hover:text-white transition-colors text-left"
+                  >
+                    {design.name} ↗
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-heading text-lg font-bold text-[#E5C687] mb-3">Wedding Guides</h3>
+            <ul className="space-y-2 text-xs text-gray-300">
+              <li>
+                <button onClick={() => onNavigate('/indian-wedding-websites')} className="hover:text-white text-left">
+                  Indian Wedding Websites
                 </button>
-              </div>
-              {subscribed && (
-                <p className="text-xs text-green-400 font-medium mt-2 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Welcome! You are now subscribed.
-                </p>
-              )}
-            </form>
-          </div>
-
-          {/* Column 2: Demos */}
-          <div>
-            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Live Demos</h4>
-            <ul className="space-y-2.5 text-xs text-gray-400 font-light">
-              <li><a href="https://demo.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Elegant Demo ↗</a></li>
-              <li><a href="https://kresort.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Luxury Demo ↗</a></li>
-              <li><a href="https://moon.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Moon Demo ↗</a></li>
-              <li><a href="https://storybook.wedwebstudio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Storybook Demo ↗</a></li>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/digital-wedding-invitation')} className="hover:text-white text-left">
+                  Digital Wedding Invitations
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/destination-wedding-website')} className="hover:text-white text-left">
+                  Destination Resort Websites
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/nri-wedding-website')} className="hover:text-white text-left">
+                  NRI Wedding Websites
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Column 3: Navigation */}
           <div>
-            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Navigation</h4>
-            <ul className="space-y-2.5 text-xs text-gray-400 font-light">
-              <li><button onClick={() => setActivePage('home')} className="hover:text-white transition-colors">Home</button></li>
-              <li><button onClick={() => setActivePage('demos')} className="hover:text-white transition-colors">Featured Demos</button></li>
-              <li><button onClick={() => setActivePage('how-it-works')} className="hover:text-white transition-colors">How It Works</button></li>
-              <li><button onClick={() => setActivePage('pricing')} className="hover:text-white transition-colors">Pricing Packages</button></li>
-              <li><button onClick={() => setActivePage('about')} className="hover:text-white transition-colors">About WedWebStudio</button></li>
-              <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Order on WhatsApp</a></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Support & Legal */}
-          <div>
-            <h4 className="font-heading text-lg font-bold text-[#C8A96A] mb-4">Support & Legal</h4>
-            <ul className="space-y-2.5 text-xs text-gray-400 font-light">
-              <li><button onClick={() => setActivePage('faq')} className="hover:text-white transition-colors">Help Center & FAQ</button></li>
-              <li><button onClick={() => setActivePage('contact')} className="hover:text-white transition-colors">Contact Us</button></li>
-              <li><button onClick={() => setActivePage('privacy')} className="hover:text-white transition-colors">Privacy Policy</button></li>
-              <li><button onClick={() => setActivePage('terms')} className="hover:text-white transition-colors">Terms of Service</button></li>
-              <li><button onClick={() => setActivePage('refund')} className="hover:text-white transition-colors">Refund Policy</button></li>
+            <h3 className="font-heading text-lg font-bold text-[#E5C687] mb-3">Policies &amp; Support</h3>
+            <ul className="space-y-2 text-xs text-gray-300">
+              <li>
+                <button onClick={() => onNavigate('/about')} className="hover:text-white text-left">
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/contact')} className="hover:text-white text-left">
+                  Contact ({SITE_CONFIG.contactPhone})
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/terms')} className="hover:text-white text-left">
+                  Terms &amp; Conditions
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/privacy')} className="hover:text-white text-left">
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/refund-policy')} className="hover:text-white text-left">
+                  Refund &amp; Revision Policy
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('/delivery-policy')} className="hover:text-white text-left">
+                  Delivery &amp; Hosting Policy
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-light gap-4">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-400">
           <p>© {new Date().getFullYear()} WedWebStudio. All rights reserved.</p>
-
-          <div className="flex items-center gap-4">
-            <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
-              <Instagram className="w-4 h-4" />
-            </a>
-            <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
-              <Facebook className="w-4 h-4" />
-            </a>
-            <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
-              <Twitter className="w-4 h-4" />
-            </a>
-            <a href="mailto:concierge@wedwebstudio.in" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-[#C8A96A] hover:bg-white/10 transition-colors">
-              <Mail className="w-4 h-4" />
-            </a>
-          </div>
+          <p>{SITE_CONFIG.contactEmail} • {SITE_CONFIG.supportHours}</p>
         </div>
       </div>
     </footer>

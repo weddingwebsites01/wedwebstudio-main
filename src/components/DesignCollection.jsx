@@ -1,0 +1,117 @@
+import React, { useState } from 'react';
+import { WEDDING_DESIGNS } from '../config/siteConfig';
+import { ExternalLink, ArrowRight } from 'lucide-react';
+
+const CATEGORIES = ['All', 'Royal & Resort', 'Interactive', 'Traditional', 'Modern'];
+
+export default function DesignCollection({ onSelectDesign }) {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredDesigns =
+    activeCategory === 'All'
+      ? WEDDING_DESIGNS
+      : WEDDING_DESIGNS.filter((d) => d.category === activeCategory);
+
+  const openOriginalSample = (sampleUrl) => {
+    window.open(sampleUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <section id="designs" className="py-10 sm:py-14 bg-white border-t border-[#EFEAE1]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-6">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#9A7430] block mb-1">
+            LIVE WEBSITE COLLECTION
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#161618]">
+            Choose Your Wedding Website Style
+          </h2>
+        </div>
+
+        {/* Category Filter Pills (No counts) */}
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 border ${
+                  isActive
+                    ? 'bg-[#161618] text-[#E8C987] border-[#161618]'
+                    : 'bg-[#FBF9F5] text-[#5C554E] border-[#E6DFD3] hover:border-[#C5A059]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Side-by-Side Compact Grid (2 cols on mobile, 3 on tablet, 4 on desktop) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          {filteredDesigns.map((design) => (
+            <article
+              key={design.id}
+              className="bg-[#FBF9F5] rounded-2xl overflow-hidden border border-[#EAE2D6] hover:border-[#C5A059] transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <div
+                  onClick={() => openOriginalSample(design.sampleUrl)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') openOriginalSample(design.sampleUrl);
+                  }}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#1D1B18] cursor-pointer"
+                >
+                  <img
+                    src={design.thumbnail}
+                    alt={`${design.name} Wedding Website`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#C5A059] text-[#161618] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
+                    {design.badge}
+                  </span>
+                  <div className="absolute bottom-2 left-2.5 right-2.5">
+                    <h3 className="font-heading text-base sm:text-xl font-bold text-white leading-tight truncate">
+                      {design.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="px-2.5 pt-2.5 pb-1.5 sm:px-3.5 sm:pt-3">
+                  <span className="inline-block px-2 py-0.5 rounded-full bg-[#161618] text-[#E8C987] text-[10px] font-bold mb-1.5">
+                    {design.priceRange}
+                  </span>
+                  <p className="text-[11px] sm:text-xs text-[#575049] leading-snug line-clamp-2">
+                    {design.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 flex items-center gap-1.5 sm:gap-2">
+                <button
+                  onClick={() => openOriginalSample(design.sampleUrl)}
+                  className="flex-1 py-2 px-2 rounded-full bg-white border border-[#DED5C6] hover:border-[#161618] text-[#161618] font-bold text-[11px] sm:text-xs transition-colors flex items-center justify-center gap-1 min-h-[38px]"
+                >
+                  <span>Demo</span>
+                  <ExternalLink className="w-3 h-3 text-[#9A7430]" />
+                </button>
+                <button
+                  onClick={() => onSelectDesign(design)}
+                  className="flex-1 py-2 px-2 rounded-full bg-[#161618] hover:bg-[#C5A059] text-white hover:text-[#161618] font-bold text-[11px] sm:text-xs transition-colors flex items-center justify-center gap-1 min-h-[38px]"
+                >
+                  <span>Book</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

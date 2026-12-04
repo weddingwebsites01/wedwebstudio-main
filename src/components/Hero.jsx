@@ -1,75 +1,47 @@
 import React from 'react';
-import { SITE_CONFIG, getWhatsAppLink } from '../config/siteConfig';
-import { ArrowRight, MessageCircle, Sparkles, Eye } from 'lucide-react';
+import { ArrowRight, Eye, Video, Star } from 'lucide-react';
 
-export default function Hero() {
-  const WHATSAPP_LINK = getWhatsAppLink();
-
-  const handleScrollToDemos = (e) => {
-    e.preventDefault();
-    const demoSection = document.getElementById('demos') || document.getElementById('demo');
-    if (demoSection) {
-      demoSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
+export default function Hero({ onBrowseDesigns, onBrowseVideos, onOpenOrder }) {
   return (
-    <section className="relative min-h-[85vh] lg:min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden flex flex-col justify-center bg-[#FAF8F5]">
-      {/* Background Image - Couple on the right, soft drapes on the left */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/hero-bg.jpg"
-          alt="WedWebStudio Beautiful Wedding Websites"
-          className="w-full h-full object-cover object-right md:object-center"
-          loading="eager"
-        />
-        {/* Soft subtle overlay focused on left/center text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/85 to-[#FAF8F5]/50 md:to-transparent" />
-        <div className="absolute inset-0 bg-[#FAF8F5]/30 md:hidden" />
-      </div>
+    <section className="pt-24 pb-10 sm:pt-28 sm:pb-14 bg-[#FBF9F5]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E2D6C1] text-xs font-semibold text-[#5C5349] mb-4">
+          <Star className="w-3.5 h-3.5 text-[#C5A059] fill-[#C5A059]" />
+          <span>Websites from ₹1,999 • Video Invites from ₹1,499</span>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        {/* Clean Hero Layout */}
-        <div className="max-w-2xl text-left">
-          {/* Worldwide Pricing Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#C8A96A]/40 text-[#1B1B1B] shadow-sm mb-6 animate-fade-up backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-[#C8A96A]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1B1B1B]">
-              Starting at ₹1,999 / $25 USD
-            </span>
-          </div>
+        <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#161618] leading-[1.08] mb-4">
+          Digital Wedding Websites &amp; Video Invites.
+        </h1>
 
-          {/* Headline - Uniform font & solid black color */}
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-[#1B1B1B] tracking-tight leading-[1.18] mb-6">
-            Your Wedding Deserves More Than a Digital Invitation.
-          </h1>
+        <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed mb-7 max-w-2xl mx-auto">
+          Shareable, mobile-first wedding websites (₹1,999–₹9,999) and custom HD video invitations (₹1,499–₹2,999) delivered in 24–48 hours.
+        </p>
 
-          {/* Supporting Text */}
-          <p className="text-lg sm:text-xl text-[#444444] font-normal leading-relaxed mb-8">
-            {SITE_CONFIG.supportingText}
-          </p>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button
+            onClick={onBrowseDesigns}
+            className="px-6 py-3.5 bg-[#161618] hover:bg-[#2B2B2F] text-white font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-2 min-h-[46px]"
+          >
+            <Eye className="w-4 h-4 text-[#C5A059]" />
+            <span>Website Samples</span>
+          </button>
 
-          {/* Conversion CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-md sm:max-w-none">
-            <a
-              href="#demos"
-              onClick={handleScrollToDemos}
-              className="px-8 py-4 bg-[#1B1B1B] hover:bg-[#C8A96A] text-white hover:text-[#1B1B1B] font-semibold text-base rounded-full shadow-luxury hover:shadow-luxury-hover transition-all duration-300 flex items-center justify-center gap-3 group border border-transparent hover:border-[#C8A96A]"
-            >
-              <Eye className="w-4 h-4 text-[#C8A96A] group-hover:text-[#1B1B1B] transition-colors" />
-              Explore Live Demos
-            </a>
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 bg-[#C8A96A] hover:bg-[#EAD7AA] text-[#1B1B1B] font-bold text-base rounded-full border border-transparent shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 group"
-            >
-              <MessageCircle className="w-5 h-5 text-[#1B1B1B]" />
-              Create My Wedding Website
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
+          <button
+            onClick={onBrowseVideos}
+            className="px-6 py-3.5 bg-white hover:bg-[#F4EFE6] text-[#161618] border border-[#DDD4C6] font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-2 min-h-[46px]"
+          >
+            <Video className="w-4 h-4 text-[#A6803A]" />
+            <span>Video Invites</span>
+          </button>
+
+          <button
+            onClick={() => onOpenOrder()}
+            className="px-6 py-3.5 bg-[#C5A059] hover:bg-[#D5B575] text-[#161618] font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-1.5 min-h-[46px]"
+          >
+            <span>Book Now</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>
