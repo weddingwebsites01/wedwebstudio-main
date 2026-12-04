@@ -9,7 +9,6 @@ import TestimonialsSection from './components/TestimonialsSection';
 import FAQSection from './components/FAQSection';
 import Footer from './components/Footer';
 import StickyMobileBar from './components/StickyMobileBar';
-import OrderModal from './components/OrderModal';
 import {
   AboutPage,
   ContactPage,
@@ -71,10 +70,7 @@ const ROUTE_META = {
 export default function App() {
   const [route, setRoute] = useState(() => window.location.pathname || '/');
   const [designCategory, setDesignCategory] = useState('All');
-  const [orderOpen, setOrderOpen] = useState(false);
-  const [orderDesign, setOrderDesign] = useState(null);
-  const [orderVideo, setOrderVideo] = useState(null);
-  const [orderTier, setOrderTier] = useState(null);
+  const [selectedSample, setSelectedSample] = useState(null);
 
   useEffect(() => {
     const onPopState = () => setRoute(window.location.pathname || '/');
@@ -137,11 +133,23 @@ export default function App() {
     }
   };
 
-  const openOrderModal = ({ design = null, video = null, tier = null } = {}) => {
-    setOrderDesign(design);
-    setOrderVideo(video);
-    setOrderTier(tier);
-    setOrderOpen(true);
+  // Sample -> Redirect straight to Pricing section to select package
+  const handleSelectWebsiteSample = (design) => {
+    setSelectedSample({
+      type: 'website',
+      name: design.name,
+      isBespoke: Boolean(design.isBespoke)
+    });
+    scrollToSection('pricing');
+  };
+
+  const handleSelectVideoSample = (video) => {
+    setSelectedSample({
+      type: 'video',
+      name: video.name,
+      price: video.price
+    });
+    scrollToSection('video-pricing');
   };
 
   const seoPageKey = route.replace(/^\//, '');
@@ -153,7 +161,7 @@ export default function App() {
         <SEOLandingPage
           pageData={activeSeoPage}
           onBack={() => navigate('/')}
-          onOpenOrder={() => openOrderModal()}
+          onOpenOrder={() => scrollToSection('pricing')}
           onBrowseDesigns={() => scrollToSection('designs')}
         />
       );
@@ -161,7 +169,7 @@ export default function App() {
 
     switch (route) {
       case '/about':
-        return <AboutPage onBack={() => navigate('/')} onOpenOrder={() => openOrderModal()} />;
+        return <AboutPage onBack={() => navigate('/')} onOpenOrder={() => scrollToSection('pricing')} />;
       case '/contact':
         return <ContactPage onBack={() => navigate('/')} />;
       case '/terms':
@@ -181,19 +189,20 @@ export default function App() {
                 scrollToSection('designs');
               }}
               onBrowseVideos={() => scrollToSection('videos')}
-              onOpenOrder={() => openOrderModal()}
+              onOpenOrder={() => scrollToSection('pricing')}
             />
             <DesignCollection
               activeCategory={designCategory}
               onCategoryChange={setDesignCategory}
-              onSelectDesign={(design) => openOrderModal({ design })}
+              onSelectDesign={handleSelectWebsiteSample}
             />
             <VideoSamplesSection
-              onBookVideo={(video) => openOrderModal({ video })}
+              onBookVideo={handleSelectVideoSample}
             />
             <FeaturesSection />
             <PricingSection
-              onSelectTier={(tier) => openOrderModal({ tier })}
+              selectedSample={selectedSample}
+              onClearSample={() => setSelectedSample(null)}
             />
             <TestimonialsSection />
             <FAQSection />
@@ -207,27 +216,19 @@ export default function App() {
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
-        onOpenOrder={() => openOrderModal()}
+        onOpenOrder={() => scrollToSection('pricing')}
       />
 
       <main>{renderMainContent()}</main>
 
       <Footer
         onNavigate={navigate}
-        onOpenOrder={() => openOrderModal()}
+        onOpenOrder={() => scrollToSection('pricing')}
       />
 
       <StickyMobileBar
         onBrowseDesigns={() => scrollToSection('designs')}
-        onOpenOrder={() => openOrderModal()}
-      />
-
-      <OrderModal
-        isOpen={orderOpen}
-        onClose={() => setOrderOpen(false)}
-        initialDesign={orderDesign}
-        initialVideo={orderVideo}
-        initialTier={orderTier}
+        onOpenOrder={() => scrollToSection('pricing')}
       />
     </div>
   );
