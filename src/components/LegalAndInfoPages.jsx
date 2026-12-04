@@ -224,10 +224,10 @@ export function RefundPolicyPage({ onBack }) {
       <section className="space-y-2">
         <h2 className="font-heading text-xl font-bold text-[#161618]">1. Guided Revision Rounds Included</h2>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li><strong>Essential Website (₹1,999) / Classic Video (₹1,499):</strong> Includes 1 dedicated consolidated polish &amp; text/photo update round before final launch.</li>
-          <li><strong>Signature Website (₹3,999) / Royal 3D Video (₹2,999):</strong> Includes 2 guided consolidated revision rounds during your preview window before final launch.</li>
+          <li><strong>All Packages (Websites &amp; Videos):</strong> Include <strong>unlimited text revisions</strong> so every name, ceremony timing, and venue address is always accurate.</li>
+          <li><strong>Essential Website (₹1,999) / Classic Video (₹1,499):</strong> Includes 1 dedicated polish &amp; photo update round before final launch.</li>
+          <li><strong>Signature Website (₹3,999) / Royal 3D Video (₹2,999):</strong> Includes 2 guided layout/photo revision rounds during your preview window before final launch.</li>
           <li><strong>Royal Bespoke Website (₹9,999):</strong> Destination resort-themed bespoke site with resort &amp; family videos, 3D photo gallery, and <strong>unlimited revisions till satisfaction</strong>.</li>
-          <li><strong>Pre-Wedding Safety Net (All Plans):</strong> Minor typo fixes, ceremony time adjustments, or venue map updates before your wedding day are always handled free of charge.</li>
         </ul>
       </section>
       <section className="space-y-2">

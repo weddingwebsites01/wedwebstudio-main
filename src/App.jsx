@@ -70,6 +70,7 @@ const ROUTE_META = {
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.pathname || '/');
+  const [designCategory, setDesignCategory] = useState('All');
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderDesign, setOrderDesign] = useState(null);
   const [orderVideo, setOrderVideo] = useState(null);
@@ -175,11 +176,20 @@ export default function App() {
         return (
           <>
             <Hero
-              onBrowseDesigns={() => scrollToSection('designs')}
+              onBrowseDesigns={() => {
+                setDesignCategory('All');
+                scrollToSection('designs');
+              }}
+              onBrowseDestination={() => {
+                setDesignCategory('Royal Bespoke');
+                scrollToSection('designs');
+              }}
               onBrowseVideos={() => scrollToSection('videos')}
               onOpenOrder={() => openOrderModal()}
             />
             <DesignCollection
+              activeCategory={designCategory}
+              onCategoryChange={setDesignCategory}
               onSelectDesign={(design) => openOrderModal({ design })}
             />
             <VideoSamplesSection

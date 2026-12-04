@@ -15,8 +15,8 @@ export default function PricingSection({ onSelectTier }) {
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#161618]">
             Wedding Website &amp; Video Invite Plans
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-[#5C554E]">
-            Transparent one-time pricing. Preview your website or video before paying the final balance.
+          <p className="mt-2 text-xs sm:text-sm font-semibold text-[#9A7430]">
+            Hire your personal developer for your special day invitation — 100% custom-crafted for you.
           </p>
 
           <div className="mt-5 inline-flex items-center p-1 bg-white rounded-full border border-[#E5DEC9] shadow-sm">

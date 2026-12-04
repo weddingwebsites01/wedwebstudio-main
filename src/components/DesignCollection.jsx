@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { WEDDING_DESIGNS } from '../config/siteConfig';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
 
-const CATEGORIES = ['All', 'Royal & Resort', 'Interactive', 'Traditional', 'Modern'];
+const CATEGORIES = ['All', 'Royal Bespoke', 'Royal & Resort', 'Interactive', 'Traditional', 'Modern'];
 
-export default function DesignCollection({ onSelectDesign }) {
-  const [activeCategory, setActiveCategory] = useState('All');
-
+export default function DesignCollection({
+  activeCategory,
+  onCategoryChange,
+  onSelectDesign
+}) {
   const filteredDesigns =
     activeCategory === 'All'
       ? WEDDING_DESIGNS
@@ -35,7 +37,7 @@ export default function DesignCollection({ onSelectDesign }) {
             return (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => onCategoryChange(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 border ${
                   isActive
                     ? 'bg-[#161618] text-[#E8C987] border-[#161618]'
@@ -48,12 +50,16 @@ export default function DesignCollection({ onSelectDesign }) {
           })}
         </div>
 
-        {/* Side-by-Side Compact Grid (2 cols on mobile, 3 on tablet, 4 on desktop) */}
+        {/* Side-by-Side Compact Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {filteredDesigns.map((design) => (
             <article
               key={design.id}
-              className="bg-[#FBF9F5] rounded-2xl overflow-hidden border border-[#EAE2D6] hover:border-[#C5A059] transition-all flex flex-col justify-between group"
+              className={`rounded-2xl overflow-hidden border transition-all flex flex-col justify-between group ${
+                design.isBespoke
+                  ? 'bg-[#FAF5EB] border-[#C5A059] shadow-sm'
+                  : 'bg-[#FBF9F5] border-[#EAE2D6] hover:border-[#C5A059]'
+              }`}
             >
               <div>
                 <div
@@ -71,8 +77,14 @@ export default function DesignCollection({ onSelectDesign }) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#C5A059] text-[#161618] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <span
+                    className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${
+                      design.isBespoke
+                        ? 'bg-[#161618] text-[#E8C987] border border-[#C5A059]'
+                        : 'bg-[#C5A059] text-[#161618]'
+                    }`}
+                  >
                     {design.badge}
                   </span>
                   <div className="absolute bottom-2 left-2.5 right-2.5">
@@ -83,9 +95,23 @@ export default function DesignCollection({ onSelectDesign }) {
                 </div>
 
                 <div className="px-2.5 pt-2.5 pb-1.5 sm:px-3.5 sm:pt-3">
-                  <span className="inline-block px-2 py-0.5 rounded-full bg-[#161618] text-[#E8C987] text-[10px] font-bold mb-1.5">
+                  <span
+                    className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold mb-1.5 ${
+                      design.isBespoke
+                        ? 'bg-[#C5A059] text-[#161618]'
+                        : 'bg-[#161618] text-[#E8C987]'
+                    }`}
+                  >
                     {design.priceRange}
                   </span>
+
+                  {design.customizableNote && (
+                    <p className="text-[10px] font-bold text-[#8A6623] flex items-center gap-1 mb-1">
+                      <Sparkles className="w-3 h-3 shrink-0" />
+                      <span>{design.customizableNote}</span>
+                    </p>
+                  )}
+
                   <p className="text-[11px] sm:text-xs text-[#575049] leading-snug line-clamp-2">
                     {design.subtitle}
                   </p>

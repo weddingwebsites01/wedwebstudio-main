@@ -4,16 +4,16 @@
 
 export const SITE_CONFIG = {
   brandName: 'WedWebStudio',
-  tagline: 'Wedding Websites & Video Invites',
+  tagline: 'Hire Your Personal Developer for Your Special Day Invitation',
   websiteStartingINR: '₹1,999',
   videoStartingINR: '₹1,499',
-  whatsappNumber: '919653915659',
-  contactPhone: '+91 9653915659',
+  whatsappNumber: '919501115659',
+  contactPhone: '+91 95011 15659',
   contactEmail: 'concierge@wedwebstudio.in',
   supportHours: '10:00 AM – 9:00 PM IST (Mon – Sun)',
   domain: 'https://wedwebstudio.in',
   whatsappDefaultMessage:
-    "Hi WedWebStudio, I'd like to book a wedding website / video invitation. Please share slot availability."
+    "Hi WedWebStudio, I'd like to hire a personal developer for our wedding website / video invitation. Please share the details."
 };
 
 export const getWhatsAppLink = (customMessage) => {
@@ -23,9 +23,45 @@ export const getWhatsAppLink = (customMessage) => {
 
 /**
  * ALL REAL WEBSITE SAMPLES
- * Uniformly tagged with Rs. 1,999 – 3,999; clicking opens the real original link.
+ * Standard styles tagged Rs. 1,999 – 3,999; Destination/Bespoke styles tagged Royal Bespoke • ₹9,999
  */
 export const WEDDING_DESIGNS = [
+  {
+    id: 'royal-oasis-retreat',
+    name: 'Royal Oasis Retreat',
+    category: 'Royal Bespoke',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Destination resort-themed website with custom videos & 3D gallery.',
+    thumbnail: '/themes/oasis.jpg',
+    sampleUrl: 'https://nikithrajuool.wedwebstudio.in'
+  },
+  {
+    id: 'origami-couture-fold',
+    name: 'Origami Couture Fold',
+    category: 'Royal Bespoke',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Bespoke architectural fold experience tailored to your destination theme.',
+    thumbnail: '/themes/origami.jpg',
+    sampleUrl: 'https://origami.wedwebstudio.in'
+  },
+  {
+    id: 'maharaja-bespoke-suite',
+    name: 'Maharaja Bespoke Suite',
+    category: 'Royal Bespoke',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Grand palace destination suite with family videos & 3D photo gallery.',
+    thumbnail: '/themes/maharaja.jpg',
+    sampleUrl: 'https://rashikaran.wedwebstudio.in'
+  },
   {
     id: 'velvet-ribbon',
     name: 'Velvet Ribbon Reveal',
@@ -139,7 +175,7 @@ export const WEDDING_DESIGNS = [
 ];
 
 /**
- * VIDEO INVITATION SAMPLES — MIXED ORDER (₹2,999 ROYAL 3D & ₹1,499 CLASSIC INTERLEAVED)
+ * VIDEO INVITATION SAMPLES — MIXED ORDER
  */
 export const VIDEO_SAMPLES_2999 = [
   {
@@ -259,7 +295,6 @@ export const VIDEO_SAMPLES_1499 = [
   }
 ];
 
-// Mixed order interleaving Royal 3D (₹2,999) and Classic (₹1,499)
 export const ALL_VIDEO_SAMPLES = [
   VIDEO_SAMPLES_2999[0],
   VIDEO_SAMPLES_1499[0],
@@ -279,24 +314,25 @@ export const ALL_VIDEO_SAMPLES = [
 
 /**
  * WEBSITE PLANS: ₹1,999 / ₹3,999 / ₹9,999
+ * All packages include "Unlimited text revisions" & "Hire your personal developer for your special day invitation"
  */
 export const WEBSITE_PRICING_TIERS = [
   {
     id: 'essential-web',
     name: 'Essential Website',
     shortDesc: '1–2 Events • Maps & Countdown',
-    subtitle: 'Simple & fast wedding website for single or 2-function invites.',
+    subtitle: 'Hire your personal developer for a clean, fast 1–2 function wedding website.',
     priceINR: '₹1,999',
     priceUSD: '$59',
     delivery: '24–48 Hr Delivery',
     popular: false,
     features: [
+      'Hire your personal developer for your special day invitation',
       'Any design from our Website Collection',
       '1 to 2 Ceremonies with timings & dress code',
       'Live Event Countdown + 1-Tap Google Maps Pin',
       'Mobile-first WhatsApp share link',
-      '1 Dedicated update round before launch',
-      'Free minor date/typo fixes before wedding day',
+      'Unlimited text revisions',
       'Active hosting until 2 months after your wedding (no matter when we start)'
     ],
     ctaText: 'Book Website ₹1,999'
@@ -305,20 +341,20 @@ export const WEBSITE_PRICING_TIERS = [
     id: 'signature-web',
     name: 'Signature Website',
     shortDesc: 'Unlimited Functions • RSVP, Gallery, Music & QR',
-    subtitle: 'Complete multi-day Indian wedding website with unlimited functions & RSVP.',
+    subtitle: 'Hire your personal developer for a complete multi-day wedding website.',
     priceINR: '₹3,999',
     priceUSD: '$119',
     delivery: '24–48 Hr Delivery',
     popular: true,
     badge: 'MOST POPULAR',
     features: [
-      'Everything in Essential, plus:',
+      'Hire your personal developer for your special day invitation',
       'Unlimited Wedding Functions & Ceremonies (Haldi, Mehendi, Sangeet, Pheras, Reception & more)',
       'Interactive Guest RSVP Form (headcount + Veg/Jain notes)',
       'HD Pre-Wedding Photo Gallery + Couple Story',
       'Background Instrumental Music Player',
       'Printable High-Res QR Code for invitation boxes',
-      '2 Guided revision rounds + Preview Approval before launch',
+      'Unlimited text revisions + Preview Approval before launch',
       'Active hosting until 2 months after your wedding (no matter when we start)'
     ],
     ctaText: 'Book Website ₹3,999'
@@ -327,19 +363,19 @@ export const WEBSITE_PRICING_TIERS = [
     id: 'bespoke-web',
     name: 'Royal Bespoke Website',
     shortDesc: 'Destination Resort Theme • Videos • 3D Gallery • Unlimited Revisions',
-    subtitle: 'Destination resort-themed custom website with videos, 3D gallery & unlimited revisions.',
+    subtitle: 'Hire your personal developer for a destination resort-themed custom wedding website.',
     priceINR: '₹9,999',
     priceUSD: '$249',
     delivery: '48–72 Hr Delivery',
     popular: false,
     features: [
-      'Everything in Signature, plus:',
-      'Destination wedding & resort-themed bespoke website design',
+      'Hire your personal developer for your special day invitation',
+      'Destination wedding & resort-themed bespoke website (customizable to your theme)',
       'Resort highlight videos, family welcome videos & custom videos included',
       'Interactive 3D Photo Gallery',
       'Personal Custom Domain (.com or .in) included',
       'Hotel stay, airport shuttle & travel concierge cards',
-      'Unlimited revisions till complete satisfaction',
+      'Unlimited text revisions & unlimited design revisions till satisfaction',
       'Active hosting until 2 months after your wedding (no matter when we start)'
     ],
     ctaText: 'Book Bespoke ₹9,999'
@@ -359,11 +395,12 @@ export const VIDEO_PRICING_TIERS = [
     delivery: '24–48 Hr Delivery',
     popular: false,
     features: [
+      'Hire your personal developer for your special day invitation',
       'Choice of any ₹1,499 Classic Video sample',
       'Personalized names, dates, venues & family blessings',
       'Custom background music track of your choice',
       '1080p Full-HD WhatsApp & Instagram Reel format',
-      '1 Update round included before final export'
+      'Unlimited text revisions before final export'
     ],
     ctaText: 'Book Video ₹1,499'
   },
@@ -377,11 +414,12 @@ export const VIDEO_PRICING_TIERS = [
     popular: true,
     badge: 'ROYAL 3D',
     features: [
+      'Hire your personal developer for your special day invitation',
       'Choice of any ₹2,999 Royal 3D Video sample',
       'Multi-event scenes (Haldi, Mehendi, Sangeet, Wedding)',
       'Rich 3D palace/architectural motion & couple caricatures',
       'Synced custom soundtrack + 1080p HD export',
-      '2 Update rounds included before final export'
+      'Unlimited text revisions before final export'
     ],
     ctaText: 'Book Video ₹2,999'
   }
@@ -390,7 +428,11 @@ export const VIDEO_PRICING_TIERS = [
 export const ESSENTIAL_FAQS = [
   {
     q: 'What is the difference between ₹1,999, ₹3,999, and ₹9,999 Wedding Websites?',
-    a: '₹1,999 (Essential) covers 1–2 events with Google Maps & countdown. ₹3,999 (Signature) includes unlimited wedding functions, interactive RSVP, HD photo gallery, music, and a printable QR code. ₹9,999 (Royal Bespoke) is a destination resort-themed bespoke website with resort & family videos included, a 3D photo gallery, custom .com/.in domain, and unlimited revisions till satisfaction.'
+    a: '₹1,999 (Essential) covers 1–2 events with Google Maps & countdown. ₹3,999 (Signature) includes unlimited wedding functions, interactive RSVP, HD photo gallery, music, and a printable QR code. ₹9,999 (Royal Bespoke) is a destination resort-themed bespoke website customizable to your theme, with resort & family videos, a 3D photo gallery, custom .com/.in domain, and unlimited revisions till satisfaction.'
+  },
+  {
+    q: 'Are text revisions really unlimited?',
+    a: 'Yes! All packages—both Wedding Websites and Video Invitations—include unlimited text revisions so names, timings, and venue details are always 100% accurate.'
   },
   {
     q: 'How long does my wedding website stay live?',
@@ -401,11 +443,7 @@ export const ESSENTIAL_FAQS = [
     a: '₹1,499 Classic Video Invites feature clean motion graphics and Save-the-Date styling. ₹2,999 Royal 3D Video Invites include multi-scene 3D palace animations, detailed multi-function sequences, and richer caricature storytelling.'
   },
   {
-    q: 'Can I book with a 50% advance and pay the rest after seeing my preview?',
-    a: 'Yes! Lock your slot with a 50% booking advance and settle the balance once you approve your preview.'
-  },
-  {
-    q: 'Can I order both a Wedding Website and a Video Invite together?',
-    a: 'Yes! Many couples pair a Signature or Bespoke Website with a Video Invite. Message us on WhatsApp or select Website + Video Combo in the booking form.'
+    q: 'Can I customize a Royal Bespoke Destination Wedding design to match my theme?',
+    a: 'Yes! You hire your own personal developer for your special day invitation—we tailor colors, motifs, resort videos, and layouts to match your exact wedding theme.'
   }
 ];
