@@ -180,10 +180,6 @@ export default function App() {
                 setDesignCategory('All');
                 scrollToSection('designs');
               }}
-              onBrowseDestination={() => {
-                setDesignCategory('Royal Bespoke');
-                scrollToSection('designs');
-              }}
               onBrowseVideos={() => scrollToSection('videos')}
               onOpenOrder={() => openOrderModal()}
             />

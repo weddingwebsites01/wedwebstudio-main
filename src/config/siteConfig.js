@@ -27,40 +27,14 @@ export const getWhatsAppLink = (customMessage) => {
  */
 export const WEDDING_DESIGNS = [
   {
-    id: 'royal-oasis-retreat',
-    name: 'Royal Oasis Retreat',
-    category: 'Royal Bespoke',
-    badge: 'Royal Bespoke • ₹9,999',
-    priceRange: 'Royal Bespoke • ₹9,999',
-    isBespoke: true,
-    customizableNote: 'Customizable according to your wedding theme',
-    subtitle: 'Destination resort-themed website with custom videos & 3D gallery.',
-    thumbnail: '/themes/oasis.jpg',
-    sampleUrl: 'https://nikithrajuool.wedwebstudio.in'
-  },
-  {
-    id: 'origami-couture-fold',
-    name: 'Origami Couture Fold',
-    category: 'Royal Bespoke',
-    badge: 'Royal Bespoke • ₹9,999',
-    priceRange: 'Royal Bespoke • ₹9,999',
-    isBespoke: true,
-    customizableNote: 'Customizable according to your wedding theme',
-    subtitle: 'Bespoke architectural fold experience tailored to your destination theme.',
-    thumbnail: '/themes/origami.jpg',
-    sampleUrl: 'https://origami.wedwebstudio.in'
-  },
-  {
-    id: 'maharaja-bespoke-suite',
-    name: 'Maharaja Bespoke Suite',
-    category: 'Royal Bespoke',
-    badge: 'Royal Bespoke • ₹9,999',
-    priceRange: 'Royal Bespoke • ₹9,999',
-    isBespoke: true,
-    customizableNote: 'Customizable according to your wedding theme',
-    subtitle: 'Grand palace destination suite with family videos & 3D photo gallery.',
-    thumbnail: '/themes/maharaja.jpg',
-    sampleUrl: 'https://rashikaran.wedwebstudio.in'
+    id: 'champagne-gold-classic',
+    name: 'Champagne Gold Classic',
+    category: 'Royal & Resort',
+    badge: 'Bestseller',
+    priceRange: 'Rs. 1,999 – 3,999',
+    subtitle: 'Our signature luxury gold wedding website with full itinerary & RSVP.',
+    thumbnail: '/demo.webp',
+    sampleUrl: 'https://demo.wedwebstudio.in'
   },
   {
     id: 'velvet-ribbon',
@@ -73,14 +47,16 @@ export const WEDDING_DESIGNS = [
     sampleUrl: 'http://ribbon.wedwebstudio.in/'
   },
   {
-    id: 'royal-palace-resort',
-    name: 'Royal Palace Resort',
-    category: 'Royal & Resort',
-    badge: 'Destination Hit',
-    priceRange: 'Rs. 1,999 – 3,999',
-    subtitle: 'Heritage palace aesthetic tailored for resort & multi-day celebrations.',
-    thumbnail: '/themes/kresort.jpg',
-    sampleUrl: 'https://kresort.wedwebstudio.in'
+    id: 'royal-oasis-retreat',
+    name: 'Royal Oasis Retreat',
+    category: 'Destination Wedding',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Destination resort-themed website with custom videos & 3D gallery.',
+    thumbnail: '/themes/oasis.jpg',
+    sampleUrl: 'https://nikithrajuool.wedwebstudio.in'
   },
   {
     id: 'golden-lantern-glow',
@@ -91,6 +67,28 @@ export const WEDDING_DESIGNS = [
     subtitle: 'Warm glowing lanterns & evening ambience for sangeet and pheras.',
     thumbnail: '/themes/lantern.jpg',
     sampleUrl: 'https://lantern-tau-ten.vercel.app/'
+  },
+  {
+    id: 'imperial-scroll-chronicle',
+    name: 'Imperial Scroll Chronicle',
+    category: 'Royal & Resort',
+    badge: 'Most Loved',
+    priceRange: 'Rs. 1,999 – 3,999',
+    subtitle: 'Unfolds like a royal parchment scroll chapter by chapter.',
+    thumbnail: '/themes/scroll.jpg',
+    sampleUrl: 'https://scroll.wedwebstudio.in'
+  },
+  {
+    id: 'origami-couture-fold',
+    name: 'Origami Couture Fold',
+    category: 'Destination Wedding',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Bespoke architectural fold experience tailored to your destination theme.',
+    thumbnail: '/themes/origami.jpg',
+    sampleUrl: 'https://origami.wedwebstudio.in'
   },
   {
     id: 'floating-sky-celebration',
@@ -113,14 +111,26 @@ export const WEDDING_DESIGNS = [
     sampleUrl: 'https://krishna-five-blush.vercel.app/'
   },
   {
-    id: 'imperial-scroll-chronicle',
-    name: 'Imperial Scroll Chronicle',
+    id: 'royal-palace-resort',
+    name: 'Royal Palace Resort',
     category: 'Royal & Resort',
-    badge: 'Most Loved',
+    badge: 'Destination Hit',
     priceRange: 'Rs. 1,999 – 3,999',
-    subtitle: 'Unfolds like a royal parchment scroll chapter by chapter.',
-    thumbnail: '/themes/scroll.jpg',
-    sampleUrl: 'https://scroll.wedwebstudio.in'
+    subtitle: 'Heritage palace aesthetic tailored for resort & multi-day celebrations.',
+    thumbnail: '/themes/kresort.jpg',
+    sampleUrl: 'https://kresort.wedwebstudio.in'
+  },
+  {
+    id: 'maharaja-bespoke-suite',
+    name: 'Maharaja Bespoke Suite',
+    category: 'Destination Wedding',
+    badge: 'Royal Bespoke • ₹9,999',
+    priceRange: 'Royal Bespoke • ₹9,999',
+    isBespoke: true,
+    customizableNote: 'Customizable according to your wedding theme',
+    subtitle: 'Grand palace destination suite with family videos & 3D photo gallery.',
+    thumbnail: '/themes/maharaja.jpg',
+    sampleUrl: 'https://rashikaran.wedwebstudio.in'
   },
   {
     id: 'ivory-heritage-union',
@@ -131,16 +141,6 @@ export const WEDDING_DESIGNS = [
     subtitle: 'Timeless ivory-and-gold family invitation with clear event cards.',
     thumbnail: '/themes/heritage.jpg',
     sampleUrl: 'https://arihantmaitri.wedwebstudio.in'
-  },
-  {
-    id: 'champagne-gold-classic',
-    name: 'Champagne Gold Classic',
-    category: 'Royal & Resort',
-    badge: 'Bestseller',
-    priceRange: 'Rs. 1,999 – 3,999',
-    subtitle: 'Our signature luxury gold wedding website with full itinerary & RSVP.',
-    thumbnail: '/demo.webp',
-    sampleUrl: 'https://demo.wedwebstudio.in'
   },
   {
     id: 'modern-fusion-elegance',

@@ -1,8 +1,15 @@
 import React from 'react';
 import { WEDDING_DESIGNS } from '../config/siteConfig';
-import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
+import { ExternalLink, ArrowRight, Sparkles, Crown } from 'lucide-react';
 
-const CATEGORIES = ['All', 'Royal Bespoke', 'Royal & Resort', 'Interactive', 'Traditional', 'Modern'];
+const CATEGORIES = [
+  'All',
+  'Destination Wedding',
+  'Royal & Resort',
+  'Interactive',
+  'Traditional',
+  'Modern'
+];
 
 export default function DesignCollection({
   activeCategory,
@@ -30,21 +37,28 @@ export default function DesignCollection({
           </h2>
         </div>
 
-        {/* Category Filter Pills (No counts) */}
+        {/* Category Filter Pills with Small Highlighted Destination Wedding Button */}
         <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
+            const isDestination = cat === 'Destination Wedding';
+
             return (
               <button
                 key={cat}
                 onClick={() => onCategoryChange(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 border ${
-                  isActive
+                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 border flex items-center gap-1.5 ${
+                  isDestination
+                    ? isActive
+                      ? 'bg-[#161618] text-[#E8C987] border-[#C5A059] shadow-sm'
+                      : 'bg-gradient-to-r from-[#C5A059]/25 to-[#E8C987]/35 text-[#161618] border-[#C5A059] hover:bg-[#C5A059]/40'
+                    : isActive
                     ? 'bg-[#161618] text-[#E8C987] border-[#161618]'
                     : 'bg-[#FBF9F5] text-[#5C554E] border-[#E6DFD3] hover:border-[#C5A059]'
                 }`}
               >
-                {cat}
+                {isDestination && <Crown className="w-3.5 h-3.5 text-[#9A7430]" />}
+                <span>{cat}</span>
               </button>
             );
           })}
