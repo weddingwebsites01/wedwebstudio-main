@@ -1,11 +1,12 @@
 import React from 'react';
-import { ArrowRight, Eye, Video, Sparkles } from 'lucide-react';
+import { Eye, Video, Sparkles, MessageCircle } from 'lucide-react';
+import { getWhatsAppLink } from '../config/siteConfig';
 
-export default function Hero({
-  onBrowseDesigns,
-  onBrowseVideos,
-  onOpenOrder
-}) {
+export default function Hero({ onBrowseDesigns, onBrowseVideos }) {
+  const directBookUrl = getWhatsAppLink(
+    'Hi WedWebStudio, please make my wedding invitation website or video.'
+  );
+
   return (
     <section className="pt-24 pb-10 sm:pt-28 sm:pb-14 bg-[#FBF9F5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
@@ -39,13 +40,15 @@ export default function Hero({
             <span>Video Invites</span>
           </button>
 
-          <button
-            onClick={() => onOpenOrder()}
-            className="px-6 py-3.5 bg-[#C5A059] hover:bg-[#D5B575] text-[#161618] font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-1.5 min-h-[46px]"
+          <a
+            href={directBookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3.5 bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-2 min-h-[46px] shadow-md"
           >
-            <span>Book Now</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <MessageCircle className="w-4 h-4 fill-current" />
+            <span>Book on WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>

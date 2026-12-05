@@ -19,6 +19,7 @@ import {
   SEOLandingPage
 } from './components/LegalAndInfoPages';
 import { SEO_LANDING_PAGES } from './data/siteData';
+import { getWhatsAppLink } from './config/siteConfig';
 
 const ROUTE_META = {
   '/': {
@@ -189,21 +190,14 @@ export default function App() {
                 scrollToSection('designs');
               }}
               onBrowseVideos={() => scrollToSection('videos')}
-              onOpenOrder={() => scrollToSection('pricing')}
             />
             <DesignCollection
               activeCategory={designCategory}
               onCategoryChange={setDesignCategory}
-              onSelectDesign={handleSelectWebsiteSample}
             />
-            <VideoSamplesSection
-              onBookVideo={handleSelectVideoSample}
-            />
+            <VideoSamplesSection />
             <FeaturesSection />
-            <PricingSection
-              selectedSample={selectedSample}
-              onClearSample={() => setSelectedSample(null)}
-            />
+            <PricingSection />
             <TestimonialsSection />
             <FAQSection />
           </>
@@ -211,24 +205,31 @@ export default function App() {
     }
   };
 
+  const openDirectWhatsApp = () => {
+    window.open(
+      getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.'),
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#161618] relative">
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
-        onOpenOrder={() => scrollToSection('pricing')}
+        onOpenOrder={openDirectWhatsApp}
       />
 
       <main>{renderMainContent()}</main>
 
       <Footer
         onNavigate={navigate}
-        onOpenOrder={() => scrollToSection('pricing')}
+        onOpenOrder={openDirectWhatsApp}
       />
 
       <StickyMobileBar
         onBrowseDesigns={() => scrollToSection('designs')}
-        onOpenOrder={() => scrollToSection('pricing')}
       />
     </div>
   );

@@ -36,11 +36,10 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || currentRoute !== '/'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || currentRoute !== '/'
           ? 'bg-[#FBF9F5]/95 backdrop-blur-md shadow-sm py-3 border-b border-[#E8E2D8]'
           : 'bg-[#FBF9F5]/85 backdrop-blur-sm py-3.5'
-      }`}
+        }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between gap-4">
@@ -74,21 +73,14 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
 
           <div className="hidden md:flex items-center gap-2">
             <a
-              href={getWhatsAppLink()}
+              href={getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full border border-[#E2DBD0] bg-white text-[#161618] text-xs font-semibold hover:border-[#25D366] transition-colors flex items-center gap-1.5"
+              className="px-5 py-2 text-xs font-bold text-white bg-[#161618] hover:bg-[#25D366] rounded-full transition-all flex items-center gap-1.5 group"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-              WhatsApp
+              <MessageCircle className="w-3.5 h-3.5 text-[#25D366] group-hover:text-white fill-current" />
+              <span>Book Now</span>
             </a>
-            <button
-              onClick={() => onOpenOrder()}
-              className="px-5 py-2 text-xs font-bold text-white bg-[#161618] hover:bg-[#C5A059] hover:text-[#161618] rounded-full transition-all flex items-center gap-1.5"
-            >
-              Book Now
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
 
           <button
@@ -113,15 +105,16 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
                 {item.label}
               </button>
             ))}
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenOrder();
-              }}
-              className="mt-2 py-3 rounded-xl bg-[#161618] text-white text-xs font-bold"
+            <a
+              href={getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 py-3 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              Book Now
-            </button>
+              <MessageCircle className="w-4 h-4 fill-current" />
+              <span>Book on WhatsApp</span>
+            </a>
           </div>
         </div>
       )}

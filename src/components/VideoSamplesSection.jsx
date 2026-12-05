@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import {
   ALL_VIDEO_SAMPLES,
   VIDEO_SAMPLES_1499,
-  VIDEO_SAMPLES_2999
+  VIDEO_SAMPLES_2999,
+  getWhatsAppLink
 } from '../config/siteConfig';
-import { Play, X, ArrowRight, Video } from 'lucide-react';
+import { Play, X, Video, MessageCircle } from 'lucide-react';
 
-export default function VideoSamplesSection({ onBookVideo }) {
-  const [filter, setFilter] = useState('all'); // Default: mixed ₹2,999 & ₹1,499 together
+export default function VideoSamplesSection() {
+  const [filter, setFilter] = useState('all');
   const [activeVideo, setActiveVideo] = useState(null);
 
   const visibleVideos =
@@ -16,6 +17,11 @@ export default function VideoSamplesSection({ onBookVideo }) {
       : filter === '1499'
       ? VIDEO_SAMPLES_1499
       : ALL_VIDEO_SAMPLES;
+
+  const bookVideoOnWhatsApp = (vid) => {
+    const msg = `Hi WedWebStudio, please make my wedding video invitation in the "${vid.name}" (${vid.price}) style.`;
+    window.open(getWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <section id="videos" className="py-10 sm:py-14 bg-[#FBF9F5] border-t border-[#EFEAE1]">
@@ -33,7 +39,7 @@ export default function VideoSamplesSection({ onBookVideo }) {
           </p>
         </div>
 
-        {/* Filter Pills (No counts) */}
+        {/* Filter Pills */}
         <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 mb-6 no-scrollbar">
           <button
             onClick={() => setFilter('all')}
@@ -122,15 +128,15 @@ export default function VideoSamplesSection({ onBookVideo }) {
 
                 <div className="p-2">
                   <button
-                    onClick={() => onBookVideo(vid)}
-                    className={`w-full py-2 rounded-full text-[11px] font-bold transition-colors flex items-center justify-center gap-1 min-h-[36px] ${
+                    onClick={() => bookVideoOnWhatsApp(vid)}
+                    className={`w-full py-2 rounded-full text-[11px] font-bold transition-colors flex items-center justify-center gap-1.5 min-h-[36px] group/btn ${
                       isRoyal
-                        ? 'bg-[#C5A059] hover:bg-[#DFBE7B] text-[#161618]'
-                        : 'bg-[#161618] hover:bg-[#C5A059] text-white hover:text-[#161618]'
+                        ? 'bg-[#161618] hover:bg-[#25D366] text-white border border-[#C5A059]'
+                        : 'bg-[#161618] hover:bg-[#25D366] text-white'
                     }`}
                   >
-                    <span>Order {vid.price}</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366] group-hover/btn:text-white fill-current shrink-0" />
+                    <span>Book {vid.price}</span>
                   </button>
                 </div>
               </div>
@@ -182,12 +188,12 @@ export default function VideoSamplesSection({ onBookVideo }) {
                 onClick={() => {
                   const chosen = activeVideo;
                   setActiveVideo(null);
-                  onBookVideo(chosen);
+                  bookVideoOnWhatsApp(chosen);
                 }}
-                className="w-full py-3 rounded-full bg-[#C5A059] hover:bg-[#DFBE7B] text-[#161618] font-bold text-xs flex items-center justify-center gap-1.5"
+                className="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-xs flex items-center justify-center gap-2"
               >
-                <span>Order {activeVideo.tier} ({activeVideo.price})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>Book {activeVideo.tier} ({activeVideo.price})</span>
               </button>
             </div>
           </div>

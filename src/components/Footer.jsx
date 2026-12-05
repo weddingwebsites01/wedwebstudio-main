@@ -28,9 +28,10 @@ export default function Footer({ onNavigate, onOpenOrder }) {
             <div className="flex gap-2 pt-1">
               <button
                 onClick={() => onOpenOrder()}
-                className="px-4 py-2 rounded-full bg-[#C5A059] text-[#161618] text-xs font-bold"
+                className="px-4 py-2 rounded-full bg-[#C5A059] text-[#161618] text-xs font-bold flex items-center gap-1.5"
               >
-                Book Now
+                <MessageCircle className="w-3.5 h-3.5 text-[#161618] fill-current" />
+                <span>Book Now</span>
               </button>
               <a
                 href={getWhatsAppLink()}
