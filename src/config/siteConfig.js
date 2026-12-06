@@ -21,6 +21,19 @@ export const getWhatsAppLink = (customMessage) => {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 };
 
+export const trackMetaEvent = (eventName, params = {}) => {
+  if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+    window.fbq('track', eventName, params);
+  }
+};
+
+export const trackLead = (label, category = 'Wedding Invitation') => {
+  trackMetaEvent('Lead', {
+    content_name: label,
+    content_category: category
+  });
+};
+
 /**
  * ALL REAL WEBSITE SAMPLES
  * Standard styles tagged Rs. 1,999 – 3,999; Destination/Bespoke styles tagged Royal Bespoke • ₹9,999

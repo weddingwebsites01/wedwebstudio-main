@@ -1,5 +1,5 @@
 import React from 'react';
-import { WEDDING_DESIGNS, getWhatsAppLink } from '../config/siteConfig';
+import { WEDDING_DESIGNS, getWhatsAppLink, trackLead, trackMetaEvent } from '../config/siteConfig';
 import { ExternalLink, Sparkles, Crown, MessageCircle } from 'lucide-react';
 
 const CATEGORIES = [
@@ -17,11 +17,13 @@ export default function DesignCollection({ activeCategory, onCategoryChange }) {
       ? WEDDING_DESIGNS
       : WEDDING_DESIGNS.filter((d) => d.category === activeCategory);
 
-  const openOriginalSample = (sampleUrl) => {
-    window.open(sampleUrl, '_blank', 'noopener,noreferrer');
+  const openOriginalSample = (design) => {
+    trackMetaEvent('ViewContent', { content_name: design.name, content_category: 'Website Sample' });
+    window.open(design.sampleUrl, '_blank', 'noopener,noreferrer');
   };
 
   const bookDesignOnWhatsApp = (design) => {
+    trackLead(design.name, 'Website Sample');
     const msg = `Hi WedWebStudio, please make my wedding invitation website in the "${design.name}" style.`;
     window.open(getWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
   };
@@ -76,11 +78,11 @@ export default function DesignCollection({ activeCategory, onCategoryChange }) {
             >
               <div>
                 <div
-                  onClick={() => openOriginalSample(design.sampleUrl)}
+                  onClick={() => openOriginalSample(design)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') openOriginalSample(design.sampleUrl);
+                    if (e.key === 'Enter' || e.key === ' ') openOriginalSample(design);
                   }}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-[#1D1B18] cursor-pointer"
                 >
@@ -131,7 +133,7 @@ export default function DesignCollection({ activeCategory, onCategoryChange }) {
 
               <div className="px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 flex items-center gap-1.5 sm:gap-2">
                 <button
-                  onClick={() => openOriginalSample(design.sampleUrl)}
+                  onClick={() => openOriginalSample(design)}
                   className="flex-1 py-2 px-2 rounded-full bg-white border border-[#DED5C6] hover:border-[#161618] text-[#161618] font-bold text-[11px] sm:text-xs transition-colors flex items-center justify-center gap-1 min-h-[38px]"
                 >
                   <span>Demo</span>

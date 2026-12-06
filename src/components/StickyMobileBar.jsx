@@ -1,5 +1,5 @@
 import React from 'react';
-import { getWhatsAppLink } from '../config/siteConfig';
+import { getWhatsAppLink, trackLead } from '../config/siteConfig';
 import { Eye, MessageCircle } from 'lucide-react';
 
 export default function StickyMobileBar({ onBrowseDesigns }) {
@@ -22,6 +22,7 @@ export default function StickyMobileBar({ onBrowseDesigns }) {
             href={directBookUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackLead('Sticky Mobile Book Now', 'Sticky Bar')}
             className="py-2.5 px-3 rounded-full bg-[#161618] text-white font-bold text-xs flex items-center justify-center gap-1.5 min-h-[42px]"
           >
             <MessageCircle className="w-4 h-4 text-[#25D366] fill-current" />
@@ -34,6 +35,7 @@ export default function StickyMobileBar({ onBrowseDesigns }) {
         href={directBookUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackLead('Floating Desktop WhatsApp', 'Sticky Bar')}
         className="hidden md:flex fixed bottom-5 right-5 z-40 px-4 py-3 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full shadow-xl items-center gap-2 text-xs font-bold transition-transform hover:scale-105"
       >
         <MessageCircle className="w-4 h-4 fill-current" />

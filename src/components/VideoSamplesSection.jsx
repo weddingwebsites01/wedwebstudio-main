@@ -3,7 +3,9 @@ import {
   ALL_VIDEO_SAMPLES,
   VIDEO_SAMPLES_1499,
   VIDEO_SAMPLES_2999,
-  getWhatsAppLink
+  getWhatsAppLink,
+  trackLead,
+  trackMetaEvent
 } from '../config/siteConfig';
 import { Play, X, Video, MessageCircle } from 'lucide-react';
 
@@ -19,6 +21,7 @@ export default function VideoSamplesSection() {
       : ALL_VIDEO_SAMPLES;
 
   const bookVideoOnWhatsApp = (vid) => {
+    trackLead(`${vid.name} (${vid.price})`, 'Video Invitation');
     const msg = `Hi WedWebStudio, please make my wedding video invitation in the "${vid.name}" (${vid.price}) style.`;
     window.open(getWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
   };
@@ -87,7 +90,10 @@ export default function VideoSamplesSection() {
                 }`}
               >
                 <div
-                  onClick={() => setActiveVideo(vid)}
+                  onClick={() => {
+                    trackMetaEvent('ViewContent', { content_name: vid.name, content_category: 'Video Sample' });
+                    setActiveVideo(vid);
+                  }}
                   className="relative aspect-[9/15] bg-[#161618] cursor-pointer overflow-hidden"
                 >
                   <video

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { WEBSITE_PRICING_TIERS, VIDEO_PRICING_TIERS, getWhatsAppLink } from '../config/siteConfig';
+import { WEBSITE_PRICING_TIERS, VIDEO_PRICING_TIERS, getWhatsAppLink, trackLead } from '../config/siteConfig';
 import { Check, Clock, Globe, ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function PricingSection() {
@@ -7,6 +7,7 @@ export default function PricingSection() {
 
   const handleBookPackage = (tier) => {
     const price = currency === 'INR' ? tier.priceINR : tier.priceUSD;
+    trackLead(`${tier.name} (${price})`, 'Pricing Package');
     const msg = `Hi WedWebStudio, please make my wedding invitation with the ${tier.name} (${price}) package.`;
     window.open(getWhatsAppLink(msg), '_blank', 'noopener,noreferrer');
   };
@@ -55,8 +56,8 @@ export default function PricingSection() {
               <div
                 key={tier.id}
                 className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative ${tier.popular
-                    ? 'bg-[#161618] text-white border-2 border-[#C5A059] shadow-xl'
-                    : 'bg-white text-[#161618] border border-[#E8E2D8] shadow-sm'
+                  ? 'bg-[#161618] text-white border-2 border-[#C5A059] shadow-xl'
+                  : 'bg-white text-[#161618] border border-[#E8E2D8] shadow-sm'
                   }`}
               >
                 {tier.badge && (
@@ -103,8 +104,8 @@ export default function PricingSection() {
                 <button
                   onClick={() => handleBookPackage(tier)}
                   className={`w-full py-3.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 min-h-[46px] group ${tier.popular
-                      ? 'bg-[#25D366] hover:bg-[#20BA5A] text-white shadow-md'
-                      : 'bg-[#161618] hover:bg-[#25D366] text-white'
+                    ? 'bg-[#25D366] hover:bg-[#20BA5A] text-white shadow-md'
+                    : 'bg-[#161618] hover:bg-[#25D366] text-white'
                     }`}
                 >
                   <MessageCircle className={`w-4 h-4 fill-current ${tier.popular ? 'text-white' : 'text-[#25D366] group-hover:text-white'}`} />
@@ -127,8 +128,8 @@ export default function PricingSection() {
               <div
                 key={tier.id}
                 className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative ${tier.popular
-                    ? 'bg-[#161618] text-white border-2 border-[#C5A059] shadow-xl'
-                    : 'bg-white text-[#161618] border border-[#E8E2D8] shadow-sm'
+                  ? 'bg-[#161618] text-white border-2 border-[#C5A059] shadow-xl'
+                  : 'bg-white text-[#161618] border border-[#E8E2D8] shadow-sm'
                   }`}
               >
                 {tier.badge && (
@@ -175,8 +176,8 @@ export default function PricingSection() {
                 <button
                   onClick={() => handleBookPackage(tier)}
                   className={`w-full py-3.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 min-h-[46px] group ${tier.popular
-                      ? 'bg-[#25D366] hover:bg-[#20BA5A] text-white shadow-md'
-                      : 'bg-[#161618] hover:bg-[#25D366] text-white'
+                    ? 'bg-[#25D366] hover:bg-[#20BA5A] text-white shadow-md'
+                    : 'bg-[#161618] hover:bg-[#25D366] text-white'
                     }`}
                 >
                   <MessageCircle className={`w-4 h-4 fill-current ${tier.popular ? 'text-white' : 'text-[#25D366] group-hover:text-white'}`} />

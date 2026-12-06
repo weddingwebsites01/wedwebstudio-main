@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
-import { getWhatsAppLink } from '../config/siteConfig';
+import { getWhatsAppLink, trackLead } from '../config/siteConfig';
 
 export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
   const [scrolled, setScrolled] = useState(false);
@@ -37,8 +37,8 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || currentRoute !== '/'
-          ? 'bg-[#FBF9F5]/95 backdrop-blur-md shadow-sm py-3 border-b border-[#E8E2D8]'
-          : 'bg-[#FBF9F5]/85 backdrop-blur-sm py-3.5'
+        ? 'bg-[#FBF9F5]/95 backdrop-blur-md shadow-sm py-3 border-b border-[#E8E2D8]'
+        : 'bg-[#FBF9F5]/85 backdrop-blur-sm py-3.5'
         }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -76,6 +76,7 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
               href={getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackLead('Navbar Book Now', 'Navbar CTA')}
               className="px-5 py-2 text-xs font-bold text-white bg-[#161618] hover:bg-[#25D366] rounded-full transition-all flex items-center gap-1.5 group"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#25D366] group-hover:text-white fill-current" />
@@ -109,7 +110,10 @@ export default function Navbar({ currentRoute, onNavigate, onOpenOrder }) {
               href={getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.')}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                trackLead('Mobile Menu Book on WhatsApp', 'Navbar CTA');
+                setMobileMenuOpen(false);
+              }}
               className="mt-2 py-3 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center justify-center gap-1.5"
             >
               <MessageCircle className="w-4 h-4 fill-current" />

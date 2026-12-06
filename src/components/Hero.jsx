@@ -1,6 +1,6 @@
 import React from 'react';
 import { Eye, Video, Sparkles, MessageCircle } from 'lucide-react';
-import { getWhatsAppLink } from '../config/siteConfig';
+import { getWhatsAppLink, trackLead } from '../config/siteConfig';
 
 export default function Hero({ onBrowseDesigns, onBrowseVideos }) {
   const directBookUrl = getWhatsAppLink(
@@ -44,6 +44,7 @@ export default function Hero({ onBrowseDesigns, onBrowseVideos }) {
             href={directBookUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackLead('Hero Book on WhatsApp', 'Hero CTA')}
             className="px-6 py-3.5 bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-2 min-h-[46px] shadow-md"
           >
             <MessageCircle className="w-4 h-4 fill-current" />

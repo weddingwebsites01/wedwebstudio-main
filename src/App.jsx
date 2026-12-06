@@ -19,7 +19,7 @@ import {
   SEOLandingPage
 } from './components/LegalAndInfoPages';
 import { SEO_LANDING_PAGES } from './data/siteData';
-import { getWhatsAppLink } from './config/siteConfig';
+import { getWhatsAppLink, trackLead } from './config/siteConfig';
 
 const ROUTE_META = {
   '/': {
@@ -206,6 +206,7 @@ export default function App() {
   };
 
   const openDirectWhatsApp = () => {
+    trackLead('Footer Book Now', 'Footer CTA');
     window.open(
       getWhatsAppLink('Hi WedWebStudio, please make my wedding invitation website or video.'),
       '_blank',
